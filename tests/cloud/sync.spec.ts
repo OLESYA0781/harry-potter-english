@@ -1043,6 +1043,7 @@ test('Lesson 4 textbook responses use server acknowledgements and separate revis
  await rpc({}, {id:'textbook-preserve',fields:{[record]:{version:1,data:{...initial,answers:warmup}},'answers:oldHomework':'keep homework','answers:@vika/lesson/lesson-3':{version:1,data:{...initial,answers:{oldDraft:'keep Lesson 3'}}}}});
  await route(context);await login(page,location,'ddarya.rr@gmail.com');
  const go=async(device:Page,title:string)=>{await device.getByRole('navigation',{name:'Lesson 4 blocks',exact:true}).getByRole('button',{name:new RegExp(title)}).click();};
+ const transferred=async(device:Page,label:string,text:string,verify=false)=>{const hash=new URL(device.url()).hash;await device.goto('/#/homework/4');const field=device.getByLabel(label,{exact:true});if(verify)await expect(field).toHaveValue(text);else await field.fill(text);await sync(device);await device.goto('/'+hash);};
  await go(page,'Countries and Nationalities');await sync(page);
  await expect(page.getByRole('button',{name:'Teacher mode',exact:true})).toHaveCount(0);
  const before=(await serverRpc({},null,user,user)).fields[record];
@@ -1068,16 +1069,16 @@ test('Lesson 4 textbook responses use server acknowledgements and separate revis
   expect(Object.keys(durable.pending)).toContain(base+'p125/1a/colombia');expect(Object.keys(durable.pending)).not.toContain(record);
   await go(other,'Reading —');
   await other.getByRole('group',{name:'Page 19, Exercise 5C, statement 2',exact:true}).getByRole('button',{name:'False',exact:true}).click();
-  await other.getByLabel('Page 19, Exercise 5D, gap 1',{exact:true}).fill('old');
+  await transferred(other,'Page 19, Exercise 5D, gap 1','old');
   await go(other,'Common Adjectives');await other.locator('[data-answer-id="p127/1a/1"]').selectOption('E');
   await go(other,'Grammar —');
   await other.getByRole('group',{name:'Page 96, Exercise 1, alternative 2',exact:true}).getByRole('button',{name:'we’re',exact:true}).click();
   await other.getByLabel('Page 96, Exercise 2, sentence 2',{exact:true}).fill('  We’re shop assistants.\n ');
-  await other.getByLabel('Page 96, Exercise 3, gap 2',{exact:true}).fill('What');await sync(other);
+  await transferred(other,'Page 96, Exercise 3, gap 2','What');await sync(other);
   await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
   for(const device of [page,other]){
    await expect(device.getByLabel('Page 96, Exercise 2, sentence 2',{exact:true})).toHaveValue('  We’re shop assistants.\n ');
-   await expect(device.getByLabel('Page 96, Exercise 3, gap 2',{exact:true})).toHaveValue('What');
+   await transferred(device,'Page 96, Exercise 3, gap 2','What',true);
   }
   await go(other,'Countries and Nationalities');await expect(other.locator('[data-answer-id="p125/1a/colombia"]')).toHaveValue('Colombian');
   await other.getByLabel('Stress: country',{exact:true}).selectOption('colombia');await other.getByLabel('Stress: word',{exact:true}).selectOption('nationality');
@@ -1103,5 +1104,37 @@ test('Lesson 4 textbook responses use server acknowledgements and separate revis
   const restored=joinFields(Object.fromEntries(Object.entries(result.fields as Fields).map(([id,field])=>[id,field.value]))) as Record<string,any>;
   expect(restored[record].data.answers).toMatchObject(warmup);expect(restored['answers:oldHomework']).toBe('keep homework');expect(restored['answers:@vika/lesson/lesson-3'].data.answers.oldDraft).toBe('keep Lesson 3');
   expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
+ }finally{await context.setOffline(false);await second.close();}
+});
+
+test('Homework 4 preserves transferred revisions and merges offline responses across two devices',async({page,context,browser})=>{
+ const location='/#/homework/4',record='answers:@vika/lesson/lesson-4',legacy=record+'/~sync/answers/countries/v1/',own='answers:@vika/lesson/lesson-4-homework/v1/';
+ await rpc({}, {id:'homework-four-seed',fields:{[record]:{version:1,data:{...initial,answers:{'countries/v1/p19/5d/1':'old','countries/v1/p96/3/2':'What','lost-bag/v1/question/alice/name':'My previous warm-up question?'}}},'answers:old-homework':'Keep old homework','answers:@vika/lesson/lesson-3':{version:1,data:{...initial,answers:{old:'Keep Lesson 3'}}}}});
+ await route(context);await login(page,location,'ddarya.rr@gmail.com');
+ await expect(page.getByLabel('Page 19, Exercise 5D, gap 1',{exact:true})).toHaveValue('old');await expect(page.getByLabel('Page 96, Exercise 3, gap 2',{exact:true})).toHaveValue('What');
+ await sync(page);const before=await serverRpc({},null,user,user);const status=page.locator('.cloud-entry-copy [role=status]');
+ let release!:()=>void;mutationGate=new Promise(resolve=>{release=resolve;});
+ try{await page.getByLabel('Student Card, Name',{exact:true}).fill('Maika');await expect.poll(()=>mutationGate===undefined).toBe(true);await expect(status).toHaveText('Saving...');}finally{release();}
+ await expect(status).toHaveText('Saved',{timeout:15000});await sync(page);
+ const second=await browser.newContext();await route(second);
+ try{
+  const other=await second.newPage();await login(other,location,'ddarya.rr@gmail.com');await expect(other.getByLabel('Student Card, Name',{exact:true})).toHaveValue('Maika');
+  await context.setOffline(true);
+  await page.getByLabel('Page 96, Exercise 3, gap 3',{exact:true}).fill('I');
+  await page.getByLabel('Exercise 8B, message 1, Ewa',{exact:true}).fill('My corrected first message.');await expect(status).toHaveText('Offline');
+  const pending=await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!).pending));expect(pending).toContain(legacy+'p96/3/3');expect(pending).toContain(own+'wb5/8b/1');expect(pending).not.toContain(record);
+  await other.getByLabel('Page 19, Exercise 5D, gap 2',{exact:true}).fill('cold');await other.getByRole('button',{name:'Photo B',exact:true}).click();
+  await other.getByLabel('Exercise 8A, gap 1',{exact:true}).fill('Warsaw');await other.getByLabel('Exercise 8B, message 2, Peter',{exact:true}).fill('My separate second message.');await other.getByLabel('Exercise 9, your chat messages',{exact:true}).fill('My new chat.\nSecond line.');await sync(other);
+  await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
+  for(const device of [page,other]){
+   await expect(device.getByLabel('Page 19, Exercise 5D, gap 1',{exact:true})).toHaveValue('old');await expect(device.getByLabel('Page 19, Exercise 5D, gap 2',{exact:true})).toHaveValue('cold');
+   await expect(device.getByLabel('Page 96, Exercise 3, gap 3',{exact:true})).toHaveValue('I');await expect(device.getByLabel('Exercise 8B, message 1, Ewa',{exact:true})).toHaveValue('My corrected first message.');await expect(device.getByLabel('Exercise 8B, message 2, Peter',{exact:true})).toHaveValue('My separate second message.');
+   await expect(device.getByRole('button',{name:'Photo B',exact:true})).toHaveAttribute('aria-pressed','true');await expect(device.getByLabel('Exercise 9, your chat messages',{exact:true})).toHaveValue('My new chat.\nSecond line.');
+  }
+  await other.reload();await expect(other.getByLabel('Exercise 8A, gap 1',{exact:true})).toHaveValue('Warsaw');await sync(other);
+  const result=await serverRpc({},null,user,user);expect(result.fields[legacy+'p19/5d/1']).toEqual(before.fields[legacy+'p19/5d/1']);expect(result.fields[legacy+'p96/3/2']).toEqual(before.fields[legacy+'p96/3/2']);expect(result.fields[record]).toEqual(before.fields[record]);
+  expect(result.fields[own+'wb5/8b/1'].value).toBe('My corrected first message.');expect(result.fields[own+'wb5/8b/2'].value).toBe('My separate second message.');expect(result.fields[legacy+'p96/3/3'].revision).toBeGreaterThan(0);
+  const restored=joinFields(Object.fromEntries(Object.entries(result.fields as Fields).map(([id,field])=>[id,field.value]))) as Record<string,any>;
+  expect(restored[record].data.answers['lost-bag/v1/question/alice/name']).toBe('My previous warm-up question?');expect(restored['answers:old-homework']).toBe('Keep old homework');expect(restored['answers:@vika/lesson/lesson-3'].data.answers.old).toBe('Keep Lesson 3');expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
  }finally{await context.setOffline(false);await second.close();}
 });

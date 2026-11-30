@@ -6,8 +6,8 @@ for (const width of [320, 390, 1440]) {
     await page.goto('/');
     const menu = page.locator('.homework-menu');
     await menu.locator('summary').click();
-    await expect(menu.getByRole('link').first()).toHaveAttribute('href', '#/homework/3');
-    await menu.getByRole('link').first().click();
+    await expect(menu.getByRole('link').first()).toHaveAttribute('href', '#/homework/4');
+    await menu.getByRole('link',{name:'Homework — Lesson 3',exact:false}).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Homework — Lesson 3');
 
     const tasks = page.locator('main section');

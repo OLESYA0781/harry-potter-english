@@ -33,17 +33,17 @@ for(const width of [320,390,820,1440])test(`original Lesson 4 tasks, labels and 
  await go(page,'reading');await expect(page.locator('.ct-blog-pictures img')).toHaveCount(3);await expect(page.locator('.ct-blog')).toContainText('180 people');await expect(page.locator('.ct-blog')).toContainText('Francisca');await expect(page.locator('.ct-blog')).toContainText('Finn');
  await expect(page.locator('.ct-blog strong')).toHaveText(['big','small','old','cold','tired','friendly']);
  await expect(page.locator('#p19-5c li')).toHaveCount(6);await page.getByRole('group',{name:'Page 19, Exercise 5C, statement 2',exact:true}).getByRole('button',{name:'True',exact:true}).click();
- await page.getByLabel('Page 19, Exercise 5D, gap 1',{exact:true}).fill('my word');
+ await expect(page.locator('#p19-5d')).toHaveCount(0);
  await page.getByRole('button',{name:'page 127 VOCABULARY BANK common adjectives (1)',exact:true}).click();
  await expect(page.locator('.ct-adjective-pictures img')).toHaveCount(11);await expect(page.locator('.ct-adjective-matches li')).toHaveCount(11);
  await page.getByRole('button',{name:'Picture A',exact:true}).click();await page.getByRole('button',{name:'Place picture for beautiful',exact:true}).click();
  await expect(page.locator('[data-answer-id="p127/1a/1"]')).toHaveValue('A');
  for(const img of await page.locator('.ct-adjective-pictures img').all()){await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);}
- await go(page,'grammar');await expect(page.locator('#p19-6a input')).toHaveCount(5);await expect(page.locator('#p96-1 .ct-choice')).toHaveCount(7);await expect(page.locator('#p96-2 textarea')).toHaveCount(7);await expect(page.locator('#p96-3 input')).toHaveCount(12);
- await expect(page.locator('#p96-1')).toContainText('Ruby and Max');await expect(page.locator('#p96-3')).toContainText('Bridget');await expect(page.locator('#p96-3')).toContainText('Puerto Iguazú');
+ await go(page,'grammar');await expect(page.locator('#p19-6a input')).toHaveCount(5);await expect(page.locator('#p96-1 .ct-choice')).toHaveCount(7);await expect(page.locator('#p96-2 textarea')).toHaveCount(7);await expect(page.locator('#p96-3')).toHaveCount(0);
+ await expect(page.locator('#p96-1')).toContainText('Ruby and Max');
  await page.getByRole('group',{name:'Page 96, Exercise 1, alternative 2',exact:true}).getByRole('button',{name:'we',exact:true}).click();
  await page.getByLabel('Page 96, Exercise 2, sentence 2',{exact:true}).fill('My independent sentence.');
- await page.getByLabel('Page 96, Exercise 3, gap 2',{exact:true}).fill('What');await page.reload();
+ await page.reload();
  await expect(page.getByRole('group',{name:'Page 96, Exercise 1, alternative 2',exact:true}).getByRole('button',{name:'we',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(page.getByLabel('Page 96, Exercise 2, sentence 2',{exact:true})).toHaveValue('My independent sentence.');
  await expect(page.locator('.ct-main')).not.toContainText(/Correct!|Incorrect!|Try again!/);await expect(page.locator('.ct-teacher')).toHaveCount(0);
@@ -56,7 +56,7 @@ for(const width of [320,390,820,1440])test(`original Lesson 4 tasks, labels and 
  await page.getByLabel('Student B, Exercise 7C, Names',{exact:true}).fill('My separate B draft');await page.reload();await expect(page.getByLabel('Student B, Exercise 7C, Names',{exact:true})).toHaveValue('My separate B draft');
  await page.getByRole('button',{name:'Student A',exact:true}).click();await expect(page.getByLabel('Student A, Exercise 7C, Names',{exact:true})).toHaveValue('Vika, Ann, Emma');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
- await go(page,'reading');await expect(page.locator('[data-answer-id="p19/5d/1"]')).toHaveValue('my word');await expect(page.getByRole('group',{name:'Page 19, Exercise 5C, statement 2',exact:true}).getByRole('button',{name:'True',exact:true})).toHaveAttribute('aria-pressed','true');
+ await go(page,'reading');await expect(page.getByRole('group',{name:'Page 19, Exercise 5C, statement 2',exact:true}).getByRole('button',{name:'True',exact:true})).toHaveAttribute('aria-pressed','true');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(media).toEqual([]);
  await page.screenshot({path:`work/lesson4-source/reading-${width}.png`});
  await go(page,'warmup');await expect(page.locator('.lb-window')).toHaveCount(6);

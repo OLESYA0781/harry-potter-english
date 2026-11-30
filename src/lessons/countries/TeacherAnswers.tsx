@@ -22,7 +22,6 @@ const keys:Record<string,readonly string[]>={
  reading:[
   '5A: A England (UK); B England (UK); C Wales (UK). The captions and blog identify these places.',
   '5C: 1 True (given); 2 False; 3 False; 4 True; 5 True; 6 False.',
-  '5D: 1 old; 2 cold; 3 tired; 4 friendly; 5 small.',
  ],
  adjectives:[
   '1A: 1 E; 2 J; 3 K; 4 G; 5 C; 6 F; 7 I; 8 B; 9 D; 10 H; 11 A.',
@@ -33,7 +32,6 @@ const keys:Record<string,readonly string[]>={
   '6A: 1 ’re; 2 we; 3 ’re; 4 Are; 5 aren’t.',
   'Grammar Bank 96, Exercise 1: 1 you (given); 2 we’re; 3 they; 4 they are; 5 Are they; 6 they aren’t; 7 are they; 8 They’re.',
   'Grammar Bank 96, Exercise 2: 1 They’re singers. (given); 2 We’re shop assistants.; 3 Are they from Scotland?; 4 They’re Mr Vega and Ms Fox.; 5 Where are you?; 6 They aren’t here.; 7 We’re at university.; 8 Are they here? Accept grammatically equivalent full forms.',
-  'Grammar Bank 96, Exercise 3: 1 ’s (given); 2 What; 3 I; 4 ’m; 5 Where; 6 We’re; 7 you; 8 ’re; 9 Are; 10 n’t; 11 We; 12 it’s; 13 are.',
  ],
  speaking:[
   'Communication Bank 2A speaking, page 140 (Student A): Jamie, Mira and Keanu; all 24; friends from university; British, German and Brazilian respectively; they are in London.',

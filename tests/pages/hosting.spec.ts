@@ -72,6 +72,20 @@ for (const [name, width, height] of [
     await page.reload();
     await expect(page.locator('.ct-adjective-pictures img')).toHaveCount(11);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
+    await page.goto('./#/homework/4');
+    await expect(page.getByRole('heading',{name:'Homework — Lesson 4',exact:true})).toBeVisible();
+    await expect(page.locator('.hw4-photo-choices img,.hw4-profiles img')).toHaveCount(5);
+    for(const image of await page.locator('.hw4-photo-choices img,.hw4-profiles img').all()){
+      await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      expect(await image.getAttribute('src')).toMatch(/^\/harry-potter-english\/art\/homework-lesson-4\//);
+    }
+    for(const audio of await page.locator('.hw4-homework audio').all()){
+      expect(await audio.getAttribute('src')).toMatch(/^\/harry-potter-english\/assets\/SO3_A1_WB_1C_Audio_1_0[89]/);
+      await expect.poll(()=>audio.evaluate(el=>(el as HTMLAudioElement).readyState)).toBeGreaterThan(0);
+    }
+    await page.getByLabel('Exercise 8A, gap 1',{exact:true}).fill('My answer');await page.reload();
+    await expect(page.getByLabel('Exercise 8A, gap 1',{exact:true})).toHaveValue('My answer');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
     expect(badResources).toEqual([]);
     expect(errors).toEqual([]);
   });

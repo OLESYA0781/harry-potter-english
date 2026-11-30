@@ -17,3 +17,4 @@
 .hw4-source-missing {font-size:17px;line-height:1.5;padding:12px;border:1px dashed #b9ad7e;border-radius:12px;background:#fff8dc;color:#65572f;max-width:100%;box-sizing:border-box}
 .hw4-profile>.hw4-source-missing {width:130px;flex-shrink:0}
 @media(max-width:600px){.hw4-profile>.hw4-source-missing{width:85px;padding:8px;font-size:14px}}
+.hw4-instruction-ru {padding:14px 18px;margin:18px 0 22px;background:#eff4e8;border-inline-start:4px solid #c5a54f;border-radius:12px;color:#294f40;font-size:clamp(18px,2vw,21px);line-height:1.65;overflow-wrap:anywhere}

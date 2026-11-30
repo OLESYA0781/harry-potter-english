@@ -7,6 +7,7 @@ import { BookContext, Exercise, Field, GapLines, StrongText, useBook, Written } 
 import { blogIntro, blogMonths, blogPictures, bank96conversation, readingAdjectives } from '../countries/data';
 import { homeworkFourSummary, readAnswer, writeAnswers } from './model';
 import { messages, profiles, questionAnswers, tableRows } from './data';
+import EmmaLetter from './EmmaLetter';
 import '../countries/countries.css';
 import './homeworkFour.css';
 const TeacherAnswers=lazy(()=>import('./TeacherAnswers'));
@@ -32,7 +33,7 @@ export default function HomeworkFour({state,setState,canTeach=false}:LessonProps
   <h1>Homework — Lesson 4</h1><p className="hw4-subtitle">Countries, Nationalities and People</p>
   <div className="hw4-actions"><a href="#/lessons/lesson-4">← Lesson 4</a>{canTeach&&<button type="button" className="teacher-toggle" aria-pressed={teacher} onClick={()=>setRequested(value=>!value)}>{teacher?'Exit teacher mode':'Teacher mode'}</button>}</div>
   <p aria-label="Homework progress">{summary.done} / {summary.total} responses completed · {summary.percent}%</p>
-  <nav className="hw4-parts" aria-label="Homework Lesson 4 parts">{['Reading and Vocabulary','Grammar','Listening','Writing'].map((title,i)=><a key={title} href={`#hw4-part-${i+1}`} onClick={e=>{e.preventDefault();document.getElementById(`hw4-part-${i+1}`)?.scrollIntoView({behavior:'smooth',block:'start'});}}>Part {i+1} · {title}</a>)}</nav>
+  <nav className="hw4-parts" aria-label="Homework Lesson 4 parts">{['Reading and Vocabulary','Grammar','Listening','Writing',"You've Got a Letter!"].map((title,i)=><a key={title} href={`#hw4-part-${i+1}`} onClick={e=>{e.preventDefault();document.getElementById(`hw4-part-${i+1}`)?.scrollIntoView({behavior:'smooth',block:'start'});}}>Part {i+1} · {title}</a>)}</nav>
   <section id="hw4-part-1" className="hw4-part"><h2>Part 1 — Reading and Vocabulary</h2><p>Student’s Book · page 19</p>
    <div className="ct-blog-pictures">{blogPictures.map(([letter,caption])=><figure key={letter}><img src={assetUrl(`/art/lesson-4/textbook/p19-${letter.toLowerCase()}.webp`)} alt={`Photo ${letter}`} loading="lazy"/><figcaption>{caption}</figcaption></figure>)}</div>
    <article className="ct-blog"><div><h3>Hi and welcome!</h3><h4>Who are we?</h4>{blogIntro.map(text=><p key={text}><StrongText text={text}/></p>)}</div><div className="ct-blog-months"><h3>2OnABikeUK</h3>{blogMonths.map(([month,text])=><p key={month}><span>{month}: </span><StrongText text={text}/></p>)}</div></article>
@@ -51,6 +52,7 @@ export default function HomeworkFour({state,setState,canTeach=false}:LessonProps
    <Exercise id="hw4-8b" number="8B" instruction="Read the chat messages again. Add 7 capital letters, 4 full stops and 4 question marks."><p className="hw4-instruction-ru" lang="ru">Отредактируй копию переписки ниже: замени 7 букв на заглавные, добавь 4 точки и 4 вопросительных знака. Исправляй сообщения прямо в полях, сохраняя их содержание.</p><Chat editable/></Exercise>
    <Exercise id="hw4-9" number="9" instruction="Read the personal profiles. Write chat messages between the three people. Use capital letters, full stops and question marks."><p className="hw4-instruction-ru" lang="ru">Прочитай карточки Meera, Patrick и Nina. В большом поле ниже напиши собственную переписку между этими тремя людьми, используя данные из карточек. Следи за заглавными буквами, точками и вопросительными знаками.</p><div className="hw4-profiles">{profiles.map(person=><article key={person.id} className="hw4-profile"><SourcePhoto file={`wb5-${person.id}`} alt={person.name}/><dl><div><dt>Name:</dt><dd>{person.name}</dd></div><div><dt>From:</dt><dd>{person.from}</dd></div><div><dt>Now in:</dt><dd>{person.now}</dd></div></dl></article>)}</div><Written id="wb5/9/chat" label="Exercise 9, your chat messages" rows={12}/></Exercise>
   </section>
+  <EmmaLetter/>
   {teacher&&<Suspense fallback={<p>Loading teacher notes…</p>}><TeacherAnswers/></Suspense>}
  </main></BookContext.Provider>;
 }

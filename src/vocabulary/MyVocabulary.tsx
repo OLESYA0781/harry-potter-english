@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BookOpen, Search, X } from 'lucide-react';
+import { lesson3Groups } from './lesson3';
 import { findWords, groups, vocabularyLessons, type Lesson } from './model';
 
 const filters = vocabularyLessons;
@@ -11,12 +12,13 @@ export default function MyVocabulary({lessonScope}:{lessonScope?:Lesson}) {
   const words = findWords(query, 'all', searchAcrossLessons?'all':lesson);
   const lessonWords = findWords('', 'all', lesson);
   const total = searchAcrossLessons?words.length:lessonWords.length;
+  const visibleGroups=lesson==='lesson-3'&&!searchAcrossLessons?lesson3Groups:groups;
 
   return <main className="my-vocabulary">
     <header className="vocab-header">
       <span className="vocab-emblem" aria-hidden="true"><BookOpen size={38} /></span>
       <div><h1>My Vocabulary</h1><p lang="ru">Мой словарь</p></div>
-      <span className="vocab-count">{lesson==='lesson-4'?'Слов в уроке':'Новых слов в уроке'}: {lessonWords.length}</span>
+      <span className="vocab-count">{lesson==='lesson-3'||lesson==='lesson-4'?'Слов в уроке':'Новых слов в уроке'}: {lessonWords.length}</span>
     </header>
     <div className="vocab-controls">
       <div className="vocab-groups" role="group" aria-label="Уроки словаря">
@@ -34,7 +36,7 @@ export default function MyVocabulary({lessonScope}:{lessonScope?:Lesson}) {
     {words.length ? <table className="vocab-table">
       <caption className="vocab-sr-only">Английские слова и русский перевод</caption>
       <thead><tr><th scope="col" lang="en">English</th><th scope="col" lang="ru">Русский перевод</th></tr></thead>
-      {groups.map(item => {
+      {visibleGroups.map(item => {
         const entries = words.filter(entry => entry.group === item.id);
         return entries.length ? <tbody key={item.id}>
           <tr className="vocab-group-heading"><th colSpan={2} scope="rowgroup"><span lang="en">{item.title}</span><small lang="ru">{item.russian}</small></th></tr>

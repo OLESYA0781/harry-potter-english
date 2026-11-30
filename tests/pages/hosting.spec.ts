@@ -52,9 +52,9 @@ for (const [name, width, height] of [
     const anna=page.locator('.hw1-anna img');await anna.scrollIntoViewIfNeeded();await expect(anna).toBeVisible();await expect.poll(()=>anna.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.reload();await expect(page.locator('.hw1-task')).toHaveCount(7);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
-    await page.goto('./#/vocabulary');
+    await page.goto('./#/vocabulary/lesson-3');
     const vocabularyCount = await page.locator('.vocab-entry').count();
-    expect(vocabularyCount).toBeGreaterThan(73);
+    expect(vocabularyCount).toBe(38);
     await expect(page.locator('.vocab-entry')).toHaveCount(vocabularyCount);
     await page.reload();
     await expect(page.locator('.vocab-entry')).toHaveCount(vocabularyCount);

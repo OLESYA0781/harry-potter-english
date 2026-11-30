@@ -1,5 +1,6 @@
 import entries from './entries.json';
 import { lesson3Terms } from './lesson3';
+import { sharedLessonTerms } from './sharedLessonTerms';
 import { lesson4Terms } from './lesson4';
 
 export const vocabulary = entries;
@@ -14,6 +15,7 @@ export const groups = [
   { id: 'interviews', title: 'Interviews and Speaking', russian: 'Интервью и устная речь' },
   { id: 'writing', title: 'Lost & Found and Writing', russian: 'Бюро находок и переписка' },
   { id: 'grammar', title: 'Grammar Terms', russian: 'Лексика грамматических заданий' },
+  { id: 'personal', title: 'Personal Information', russian: 'Личная информация' },
   { id: 'village', title: 'The Mixed-Up Village', russian: 'Перепутанная деревня' },
 ] as const;
 
@@ -49,42 +51,12 @@ const priorLessonWords: Record<Lesson, readonly string[]> = {
     'park','restaurant','stadium','theatre','bike-bicycle','boat','motorbike','taxi','train','tram','underground',
     'after-school','usually','sometimes','to-clean-my-room','to-write-a-letter','to-work','to-travel',
     'literature','to-enjoy','to-have-lunch','to-go-to-work'],
-  'lesson-3': ['bank','hospital','museum','park','restaurant','theatre','bike-bicycle','bus','car','tram',
-    'underground','usually','to-work','to-go-to-work','job-artist','job-chef','job-farmer','job-nurse',
-    'job-office-worker','job-pilot','job-shop-assistant','job-singer','job-teacher'],
+  'lesson-3': [],
 };
 const sharedGroups: Partial<Record<Lesson, readonly string[]>> = {
   'lesson-0': ['places','transport'],
   'lesson-1': ['places','transport','jobs'],
   'lesson-2': ['jobs'],
-};
-const reusedInEarlierLessons: Readonly<Record<string, readonly Lesson[]>> = {
-  phone: ['trial'],
-  'hi': ['trial'], 'thank you': ['trial'], 'small': ['trial'], 'old': ['trial'],
-  black: ['trial'], blue: ['trial'], green: ['trial'], red: ['trial'], brown: ['trial'], purple: ['trial'], yellow: ['trial'],
-  'at home': ['lesson-0'], 'to start work': ['lesson-1'],
-  'to have': ['lesson-1'], 'have / has': ['lesson-1'], 'do / does': ['lesson-1'],
-  'I don’t have': ['lesson-1'], 'yes, she does': ['lesson-1'], 'no, she doesn’t': ['lesson-1'],
-  'yes, he does': ['lesson-1'], 'no, he doesn’t': ['lesson-1'],
-  'you / your': ['trial'], 'every morning': ['trial'],
-  house: ['lesson-2'], door: ['lesson-2'], article: ['lesson-2'], detective: ['lesson-2'],
-  book: ['trial','lesson-1','lesson-2'],
-  sandwich: ['trial'],
-  bag: ['trial','lesson-2'],
-  'mobile phone': ['trial'],
-  pen: ['trial','lesson-1'],
-  notebook: ['trial'],
-  key: ['lesson-2'],
-  actor: ['lesson-2'],
-  school: ['trial','lesson-0','lesson-1','lesson-2'],
-  farm: ['lesson-2'],
-  airport: ['lesson-1'],
-  'bus stop': ['lesson-1'],
-  'by bike': ['lesson-1','lesson-2'],
-  'by bus': ['lesson-1','lesson-2'],
-  'by car': ['lesson-1','lesson-2'],
-  'by tram': ['lesson-1','lesson-2'],
-  'by underground': ['lesson-1','lesson-2'],
 };
 
 const storyTerms: DictionaryEntry[] = [
@@ -93,21 +65,19 @@ const storyTerms: DictionaryEntry[] = [
  {id:'lesson-2/secret-room',english:'secret room',russian:'секретная комната',group:'general',lessons:['lesson-2']},
 ];
 
-const knownWords = new Set(entries.map(entry => normalize(entry.english)));
-
-const previousEntries: readonly DictionaryEntry[] = [
-  ...storyTerms,
-  ...entries.map(({ id, english, russian, group }) => ({
-    id, english, russian, group,
-    lessons: vocabularyLessons.map(lesson => lesson.id).filter(lesson =>
-      priorLessonWords[lesson].includes(id) || sharedGroups[lesson]?.includes(group)),
-  })),
-  ...lesson3Terms.flatMap(([group, terms]) =>
-    terms.filter(([english]) => !knownWords.has(normalize(english))).map(([english, russian, expansion], index) => ({
-      id: `lesson-3/${group}/${index}`,
-      english, russian, group, expansion,
-      lessons: ['lesson-3' as const, ...(reusedInEarlierLessons[english] ?? [])],
-    }))),
+const lesson3ByWord=new Map<string,(typeof lesson3Terms)[number]>(lesson3Terms.map(term=>[normalize(term.english),term]));
+const lesson3Order=new Map(lesson3Terms.map((term,index)=>[normalize(term.english),index]));
+const baseEntries:readonly DictionaryEntry[]=[
+ ...storyTerms,
+ ...entries.map(({id,english,russian,group})=>({id,english,russian,group,
+  lessons:vocabularyLessons.map(lesson=>lesson.id).filter(lesson=>priorLessonWords[lesson].includes(id)||sharedGroups[lesson]?.includes(group)),
+ })),
+ ...sharedLessonTerms,
+];
+const baseWords=new Set(baseEntries.map(entry=>normalize(entry.english)));
+const previousEntries:readonly DictionaryEntry[]=[
+ ...baseEntries.map(entry=>lesson3ByWord.has(normalize(entry.english))?{...entry,lessons:[...entry.lessons,'lesson-3' as const]}:entry),
+ ...lesson3Terms.filter(term=>!baseWords.has(normalize(term.english))).map(term=>({...term,lessons:['lesson-3' as const]})),
 ];
 
 // Lesson 4 explicitly revises the requested adjectives. Reuse earlier entries,
@@ -125,9 +95,13 @@ export const dictionary=allEntries.map(entry=>({...entry,introducedIn:teachingOr
 export function findWords(query: string, group = 'all', lesson: Lesson | 'all' = 'all') {
   const term = normalize(query);
   const results=dictionary
-    .filter(entry=>lesson==='all'||(lesson==='lesson-4'?entry.lessons.includes(lesson):entry.introducedIn===lesson))
-    .map(entry=>lesson==='lesson-4'?{...entry,group:'adjectives',russian:lesson4Translations.get(normalize(entry.english))!}:entry)
+    .filter(entry=>lesson==='all'||(lesson==='lesson-3'||lesson==='lesson-4'?entry.lessons.includes(lesson):entry.introducedIn===lesson))
+    .map(entry=>{
+      const approved=lesson==='lesson-3'?lesson3ByWord.get(normalize(entry.english)):undefined;
+      return approved?{...entry,group:approved.group,russian:approved.russian}:lesson==='lesson-4'?{...entry,group:'adjectives',russian:lesson4Translations.get(normalize(entry.english))!}:entry;
+    })
     .filter(entry=>(group==='all'||entry.group===group)&&
       (!term||[entry.english,entry.russian,entry.expansion??''].some(value=>normalize(value).includes(term))));
+  if(lesson==='lesson-3')return results.sort((a,b)=>lesson3Order.get(normalize(a.english))!-lesson3Order.get(normalize(b.english))!);
   return lesson==='lesson-4'?results.sort((a,b)=>lesson4Terms.findIndex(([word])=>word===a.english)-lesson4Terms.findIndex(([word])=>word===b.english)):results;
 }

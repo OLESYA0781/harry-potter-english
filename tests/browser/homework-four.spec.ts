@@ -3,7 +3,7 @@ for(const width of [320,390,820,1440])test(`Homework 4 original tasks and restor
  await page.setViewportSize({width,height:1000});await page.goto('/#/homework/4');
  await expect(page.getByRole('heading',{name:'Homework — Lesson 4',exact:true})).toBeVisible();
  await page.locator('.homework-menu > summary').click();await expect(page.locator('.homework-menu a').first()).toHaveAttribute('href','#/homework/4');await page.locator('.homework-menu > summary').click();
- await expect(page.locator('.hw4-part')).toHaveCount(5);await expect(page.locator('.ct-exercise h2')).toHaveCount(8);
+ await expect(page.locator('.hw4-part')).toHaveCount(5);await expect(page.locator('.ct-exercise h2')).toHaveCount(7);
  await expect(page.locator('.ct-blog')).toContainText('Francisca');await expect(page.locator('.ct-blog')).toContainText('Finn');await expect(page.locator('.ct-blog strong')).toHaveText(['big','small','old','cold','tired','friendly']);
  for(const month of ['MAY','JUNE','JULY'])await expect(page.locator('.ct-blog')).toContainText(month);
  await expect(page.locator('#hw4-5d input')).toHaveCount(5);await expect(page.locator('#hw4-p96-3 input')).toHaveCount(12);await expect(page.locator('#hw4-p96-3 sup')).toHaveText(Array.from({length:13},(_,i)=>String(i+1)));
@@ -15,15 +15,13 @@ for(const width of [320,390,820,1440])test(`Homework 4 original tasks and restor
  const original=page.getByLabel('Original New students chat',{exact:true});await expect(original).toContainText('warsaw');await expect(original).toContainText('switzerland');await expect(original).toContainText('I’m noemi');await expect(original).toContainText('No, i’m not I’m in the UK.');
  await expect(page.locator('#hw4-8a input')).toHaveCount(6);await page.getByLabel('Exercise 8A, gap 1',{exact:true}).fill('Warsaw');
  const edit=page.getByLabel('Exercise 8B, message 1, Ewa',{exact:true});await expect(edit).toHaveValue('Hello everyone. I’m Ewa I’m from warsaw in Poland. Where are you from');await expect(edit).toHaveAttribute('autocapitalize','off');await expect(edit).toHaveAttribute('autocorrect','off');await expect(edit).toHaveAttribute('spellcheck','false');await edit.fill('My corrected message.');
- await expect(page.locator('#hw4-9 .hw4-profile')).toHaveCount(3);
- for(const image of await page.locator('.hw4-photo-choices img,.hw4-profiles img').all()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);}
- await expect(page.locator('.hw4-source-missing')).toHaveCount(0);await expect(page.locator('#hw4-9')).toContainText('Meera');await expect(page.locator('#hw4-9')).toContainText('Birmingham, UK');await expect(page.locator('#hw4-9')).toContainText('Mexico City, Mexico');await page.getByLabel('Exercise 9, your chat messages',{exact:true}).fill('My original chat.\nSecond line.');
- await page.reload();await expect(edit).toHaveValue('My corrected message.');await expect(page.getByLabel('Student Card, Name',{exact:true})).toHaveValue('My own answer');await expect(page.getByRole('button',{name:'Photo B',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.getByLabel('Exercise 9, your chat messages',{exact:true})).toHaveValue('My original chat.\nSecond line.');
+ await expect(page.locator('#hw4-9')).toHaveCount(0);await page.getByLabel('Exercise 3C, question 2',{exact:true}).fill('My own question?\nSecond line.');
+ await page.reload();await expect(edit).toHaveValue('My corrected message.');await expect(page.getByLabel('Student Card, Name',{exact:true})).toHaveValue('My own answer');await expect(page.getByRole('button',{name:'Photo B',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.getByLabel('Exercise 3C, question 2',{exact:true})).toHaveValue('My own question?\nSecond line.');
  await expect(original).toContainText('warsaw');await expect(page.locator('.ct-teacher')).toHaveCount(0);await page.getByRole('button',{name:'Teacher mode',exact:true}).click();await expect(page.locator('.ct-teacher')).toContainText('5 small');await expect(page.locator('.ct-teacher')).toContainText('My corrected message.');await page.getByRole('button',{name:'Exit teacher mode',exact:true}).click();
  await expect(page.locator('.hw4-homework')).not.toContainText(/Correct!|Incorrect!|Try again!|Peppa/);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  const part5=page.locator('#hw4-part-5');await expect(page.locator('.hw4-part').last()).toHaveAttribute('id','hw4-part-5');
  await expect(part5.getByRole('heading',{name:"Part 5. You've Got a Letter!",exact:true})).toBeVisible();
- await expect(part5.locator('textarea,input:not([type=checkbox]),[contenteditable]')).toHaveCount(0);await expect(part5.getByRole('checkbox')).toHaveCount(1);
+ await expect(part5.locator('textarea,input:not([type=checkbox]),[contenteditable]')).toHaveCount(0);await expect(part5.getByRole('checkbox')).toHaveCount(0);await expect(part5.locator('.hw4-emma-mission [lang=ru]')).toContainText('Ответь полными предложениями на все семь вопросов');await expect(part5.locator('.hw4-emma-mission [lang=ru]')).toContainText('пять своих вопросов');
  const letter=part5.getByRole('article',{name:'Letter from Emma'});
  const expectedLetter=[
   'Dear Vika,',
@@ -43,9 +41,9 @@ for(const width of [320,390,820,1440])test(`Homework 4 original tasks and restor
  await expect(part5.locator('.hw4-emma-mission')).toContainText('Write a letter to Emma. Answer all seven questions in full sentences.');
  await expect(part5.locator('.hw4-emma-mission li')).toHaveText(['Australia;','food;','family;','weekends;','favourite things.']);
  const owl=part5.locator('.hw4-emma-delivery img');await owl.scrollIntoViewIfNeeded();await expect.poll(()=>owl.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
- const mark=part5.getByRole('checkbox',{name:'Выполнено в тетради',exact:true});await mark.check();await page.reload();await expect(mark).toBeChecked();
- await expect(page.getByLabel('Exercise 9, your chat messages',{exact:true})).toHaveValue('My original chat.\nSecond line.');
- await mark.uncheck();await page.reload();await expect(mark).not.toBeChecked();
+ await expect(page.getByText('Выполнено в тетради',{exact:true})).toHaveCount(0);await page.reload();
+ await expect(page.getByLabel('Exercise 3C, question 2',{exact:true})).toHaveValue('My own question?\nSecond line.');
+
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await part5.screenshot({path:`work/homework4-letter-${width}.png`});
  await page.screenshot({path:`work/homework4-${width}.png`});

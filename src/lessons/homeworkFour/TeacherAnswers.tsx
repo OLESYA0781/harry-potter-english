@@ -18,7 +18,6 @@ export default function TeacherAnswers(){
    <li>Ewa: Hi Wang. Are you in China now?</li>
    <li>Wang: No, I’m not. I’m in the UK.</li>
   </ol><p>Seven capitals: Warsaw, Switzerland, Noemi, Really, Geneva, Chinese and the final lower-case i. Four full stops and four question marks. Review manually; accept equivalent punctuation conventions.</p>
-  <h3>9 · Manual review</h3><p>Check that the original names, home cities/countries and current locations match the three profiles. Review capital letters, full stops, question marks and natural exchanges. Do not require a fixed model dialogue.</p>
   <h3>Saved responses</h3><dl>{[...movedFields,...ownFields].filter(id=>typeof read(id)==='string'&&String(read(id)).trim()).map(id=><div key={id}><dt>{id}</dt><dd>{String(read(id))}</dd></div>)}</dl>
  </aside>;
 }

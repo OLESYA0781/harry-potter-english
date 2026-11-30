@@ -74,7 +74,7 @@ for (const [name, width, height] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
     await page.goto('./#/homework/4');
     await expect(page.getByRole('heading',{name:'Homework — Lesson 4',exact:true})).toBeVisible();
-    await expect(page.locator('.hw4-photo-choices img,.hw4-profiles img')).toHaveCount(5);
+    await expect(page.locator('.hw4-photo-choices img,.hw4-profiles img')).toHaveCount(2);
     for(const image of await page.locator('.hw4-photo-choices img,.hw4-profiles img').all()){
       await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       expect(await image.getAttribute('src')).toMatch(/^\/harry-potter-english\/art\/homework-lesson-4\//);
@@ -86,8 +86,7 @@ for (const [name, width, height] of [
     await page.getByLabel('Exercise 8A, gap 1',{exact:true}).fill('My answer');await page.reload();
     await expect(page.getByLabel('Exercise 8A, gap 1',{exact:true})).toHaveValue('My answer');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
-    const notebook=page.getByRole('checkbox',{name:'Выполнено в тетради',exact:true});
-    await notebook.check();await page.reload();await expect(notebook).toBeChecked();
+    await expect(page.getByRole('checkbox',{name:'Выполнено в тетради',exact:true})).toHaveCount(0);
     const owl=page.locator('.hw4-emma-delivery img');await owl.scrollIntoViewIfNeeded();
     await expect.poll(()=>owl.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(owl).toHaveAttribute('src','/harry-potter-english/art/homework-lesson-4/emma-owl.webp');

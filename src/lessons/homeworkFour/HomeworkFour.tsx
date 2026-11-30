@@ -6,7 +6,7 @@ import { assetUrl } from '../../assetUrl';
 import { BookContext, Exercise, Field, GapLines, StrongText, useBook, Written } from '../countries/Controls';
 import { blogIntro, blogMonths, blogPictures, bank96conversation, readingAdjectives } from '../countries/data';
 import { homeworkFourSummary, readAnswer, writeAnswers } from './model';
-import { messages, profiles, questionAnswers, tableRows } from './data';
+import { messages, questionAnswers, tableRows } from './data';
 import EmmaLetter from './EmmaLetter';
 import '../countries/countries.css';
 import './homeworkFour.css';
@@ -50,7 +50,6 @@ export default function HomeworkFour({state,setState,canTeach=false}:LessonProps
   <section id="hw4-part-4" className="hw4-part"><h2>Part 4 — Writing</h2><p>Workbook · Lesson 1A · page 5</p>
    <Exercise id="hw4-8a" number="8A" instruction="Read the chat messages. Complete the table."><p className="hw4-instruction-ru" lang="ru">Прочитай переписку New students и заполни пропуски в таблице: имя, город и страна. Данные для ответов найди в сообщениях.</p><Chat/><div className="hw4-table"><table><thead><tr>{['name','city','country'].map(title=><th key={title} scope="col">{title}</th>)}</tr></thead><tbody>{tableRows.map((row,i)=><tr key={i}>{row.map((cell,j)=>{const gap=cell.match(/\{\{(\d+)\}\}/);return <td key={j} data-label={['name','city','country'][j]}>{gap?<span className="ct-numbered-gap"><sup>{gap[1]}</sup><Field wide id={`wb5/8a/${gap[1]}`} label={`Exercise 8A, gap ${gap[1]}`}/></span>:cell}</td>;})}</tr>)}</tbody></table></div></Exercise>
    <Exercise id="hw4-8b" number="8B" instruction="Read the chat messages again. Add 7 capital letters, 4 full stops and 4 question marks."><p className="hw4-instruction-ru" lang="ru">Отредактируй копию переписки ниже: замени 7 букв на заглавные, добавь 4 точки и 4 вопросительных знака. Исправляй сообщения прямо в полях, сохраняя их содержание.</p><Chat editable/></Exercise>
-   <Exercise id="hw4-9" number="9" instruction="Read the personal profiles. Write chat messages between the three people. Use capital letters, full stops and question marks."><p className="hw4-instruction-ru" lang="ru">Прочитай карточки Meera, Patrick и Nina. В большом поле ниже напиши собственную переписку между этими тремя людьми, используя данные из карточек. Следи за заглавными буквами, точками и вопросительными знаками.</p><div className="hw4-profiles">{profiles.map(person=><article key={person.id} className="hw4-profile"><SourcePhoto file={`wb5-${person.id}`} alt={person.name}/><dl><div><dt>Name:</dt><dd>{person.name}</dd></div><div><dt>From:</dt><dd>{person.from}</dd></div><div><dt>Now in:</dt><dd>{person.now}</dd></div></dl></article>)}</div><Written id="wb5/9/chat" label="Exercise 9, your chat messages" rows={12}/></Exercise>
   </section>
   <EmmaLetter/>
   {teacher&&<Suspense fallback={<p>Loading teacher notes…</p>}><TeacherAnswers/></Suspense>}

@@ -1138,3 +1138,30 @@ test('Homework 4 preserves transferred revisions and merges offline responses ac
   expect(restored[record].data.answers['lost-bag/v1/question/alice/name']).toBe('My previous warm-up question?');expect(restored['answers:old-homework']).toBe('Keep old homework');expect(restored['answers:@vika/lesson/lesson-3'].data.answers.old).toBe('Keep Lesson 3');expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
  }finally{await context.setOffline(false);await second.close();}
 });
+
+test('Homework 4 letter notebook mark syncs as one durable boolean across devices',async({page,context,browser})=>{
+ const location='/#/homework/4',record='answers:@vika/lesson/lesson-4',own='answers:@vika/lesson/lesson-4-homework/v1/',markKey=own+'creative/letter-emma/notebook-done';
+ await rpc({}, {id:'letter-mark-seed',fields:{[record]:{version:1,data:{...initial,answers:{'countries/v1/p19/5d/1':'old','lost-bag/v1/question/alice/name':'My original question?'}}},[own+'wb5/9/chat']:'Keep my original chat.','answers:old-homework':'Keep older homework'}});
+ await route(context);await login(page,location,'ddarya.rr@gmail.com');await sync(page);
+ const mark=page.getByRole('checkbox',{name:'Выполнено в тетради',exact:true});await expect(mark).not.toBeChecked();
+ const before=await serverRpc({},null,user,user),status=page.locator('.cloud-entry-copy [role=status]');
+ const second=await browser.newContext();await route(second);
+ try{
+  const other=await second.newPage();await login(other,location,'ddarya.rr@gmail.com');const otherMark=other.getByRole('checkbox',{name:'Выполнено в тетради',exact:true});await expect(otherMark).not.toBeChecked();
+  let release!:()=>void;mutationGate=new Promise(resolve=>{release=resolve;});
+  try{await mark.check();await expect.poll(()=>mutationGate===undefined).toBe(true);await expect(status).toHaveText('Saving...');}finally{release();}
+  await expect(status).toHaveText('Saved',{timeout:15000});await sync(page);await sync(other);await expect(otherMark).toBeChecked();await other.reload();await expect(otherMark).toBeChecked();await sync(other);
+  await context.setOffline(true);await mark.uncheck();await expect(status).toHaveText('Offline');
+  const journal=await page.evaluate(()=>JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!));expect(Object.keys(journal.pending)).toEqual([markKey]);
+  await other.getByLabel('Exercise 8A, gap 1',{exact:true}).fill('Warsaw');await sync(other);
+  await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
+  await expect(mark).not.toBeChecked();await expect(otherMark).not.toBeChecked();
+  for(const device of [page,other]){
+   await expect(device.getByLabel('Exercise 9, your chat messages',{exact:true})).toHaveValue('Keep my original chat.');await expect(device.getByLabel('Page 19, Exercise 5D, gap 1',{exact:true})).toHaveValue('old');await expect(device.getByLabel('Exercise 8A, gap 1',{exact:true})).toHaveValue('Warsaw');
+  }
+  await other.reload();await expect(otherMark).not.toBeChecked();await sync(other);
+  const result=await serverRpc({},null,user,user);expect(result.fields[markKey].value).toBe(false);expect(result.fields[markKey].revision).toBeGreaterThan(0);
+  expect(result.fields[record]).toEqual(before.fields[record]);expect(result.fields[own+'wb5/9/chat']).toEqual(before.fields[own+'wb5/9/chat']);expect(result.fields[record+'/~sync/answers/countries/v1/p19/5d/1']).toEqual(before.fields[record+'/~sync/answers/countries/v1/p19/5d/1']);
+  expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
+ }finally{await context.setOffline(false);await second.close();}
+});

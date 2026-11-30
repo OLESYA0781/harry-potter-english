@@ -86,6 +86,11 @@ for (const [name, width, height] of [
     await page.getByLabel('Exercise 8A, gap 1',{exact:true}).fill('My answer');await page.reload();
     await expect(page.getByLabel('Exercise 8A, gap 1',{exact:true})).toHaveValue('My answer');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+    const notebook=page.getByRole('checkbox',{name:'Выполнено в тетради',exact:true});
+    await notebook.check();await page.reload();await expect(notebook).toBeChecked();
+    const owl=page.locator('.hw4-emma-delivery img');await owl.scrollIntoViewIfNeeded();
+    await expect.poll(()=>owl.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(owl).toHaveAttribute('src','/harry-potter-english/art/homework-lesson-4/emma-owl.webp');
     expect(badResources).toEqual([]);
     expect(errors).toEqual([]);
   });

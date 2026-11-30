@@ -16,7 +16,7 @@ export default function MyVocabulary({lessonScope}:{lessonScope?:Lesson}) {
     <header className="vocab-header">
       <span className="vocab-emblem" aria-hidden="true"><BookOpen size={38} /></span>
       <div><h1>My Vocabulary</h1><p lang="ru">Мой словарь</p></div>
-      <span className="vocab-count">Новых слов в уроке: {lessonWords.length}</span>
+      <span className="vocab-count">{lesson==='lesson-4'?'Слов в уроке':'Новых слов в уроке'}: {lessonWords.length}</span>
     </header>
     <div className="vocab-controls">
       <div className="vocab-groups" role="group" aria-label="Уроки словаря">

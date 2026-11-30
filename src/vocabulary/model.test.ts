@@ -49,8 +49,8 @@ it('preserves the fifteen jobs in the existing Lesson 1 dictionary', () => {
   ]);
 });
 
-it('assigns each word to exactly one first lesson instead of repeating revision words',()=>{
- for(const word of dictionary){expect(vocabularyLessons.filter(lesson=>findWords('', 'all',lesson.id).some(entry=>entry.id===word.id))).toHaveLength(1);}
+it('keeps prior lesson word lists limited to their first teaching, alongside requested Lesson 4 revision',()=>{
+ for(const word of dictionary){expect(vocabularyLessons.filter(lesson=>lesson.id!=='lesson-4'&&findWords('', 'all',lesson.id).some(entry=>entry.id===word.id))).toHaveLength(word.introducedIn==='lesson-4'?0:1);}
  const lesson3=findWords('', 'all','lesson-3').map(word=>word.english);
  expect(lesson3).not.toContain('hospital');expect(lesson3).not.toContain('teacher');expect(lesson3).not.toContain('by bus');expect(lesson3).not.toContain('book');expect(lesson3).not.toContain('phone');expect(lesson3).toContain('key ring');expect(lesson3).toContain('PM');
 });

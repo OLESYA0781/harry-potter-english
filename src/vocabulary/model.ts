@@ -1,8 +1,10 @@
 import entries from './entries.json';
 import { lesson3Terms } from './lesson3';
+import { lesson4Terms } from './lesson4';
 
 export const vocabulary = entries;
 export const groups = [
+  { id: 'adjectives', title: 'Common Adjectives', russian: 'Прилагательные' },
   { id: 'general', title: 'General Words', russian: 'Общие слова' },
   { id: 'places', title: 'Places in Town', russian: 'Места в городе' },
   { id: 'transport', title: 'Transport', russian: 'Транспорт' },
@@ -16,6 +18,7 @@ export const groups = [
 ] as const;
 
 export const vocabularyLessons = [
+  { id: 'lesson-4', title: 'Lesson 4', russian: 'Прилагательные' },
   { id: 'lesson-3', title: 'Lesson 3', russian: 'Что у тебя в сумке?' },
   { id: 'lesson-2', title: 'Lesson 2', russian: 'Вопросы и артикли' },
   { id: 'lesson-1', title: 'Lesson 1', russian: 'Present Simple' },
@@ -32,6 +35,7 @@ type DictionaryEntry = {
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLocaleLowerCase().trim();
 
 const priorLessonWords: Record<Lesson, readonly string[]> = {
+  'lesson-4': [],
   trial: ['pupil','rich','clean','tired','to-paint','wall','to-sleep','to-write-a-letter','usually','sometimes',
     'after-school','porridge','language','literature','to-rest','to-spend-time-with-my-family','to-clean-my-room',
     'to-drink','a-cup-of-tea','on-the-floor','to-sit','to-wash','to-enjoy','to-write','after','training',
@@ -91,7 +95,7 @@ const storyTerms: DictionaryEntry[] = [
 
 const knownWords = new Set(entries.map(entry => normalize(entry.english)));
 
-const allEntries: readonly DictionaryEntry[] = [
+const previousEntries: readonly DictionaryEntry[] = [
   ...storyTerms,
   ...entries.map(({ id, english, russian, group }) => ({
     id, english, russian, group,
@@ -106,13 +110,24 @@ const allEntries: readonly DictionaryEntry[] = [
     }))),
 ];
 
+// Lesson 4 explicitly revises the requested adjectives. Reuse earlier entries,
+// preserving their first-lesson dictionaries and unique global search results.
+const lesson4Translations=new Map<string,string>(lesson4Terms);
+const allEntries:readonly DictionaryEntry[]=[
+ ...previousEntries.map(entry=>lesson4Translations.has(normalize(entry.english))?{...entry,lessons:[...entry.lessons,'lesson-4' as const]}:entry),
+ ...lesson4Terms.filter(([english])=>!previousEntries.some(entry=>normalize(entry.english)===english)).map(([english,russian])=>({id:`lesson-4/${english}`,english,russian,group:'adjectives',lessons:['lesson-4' as const]})),
+];
+
 // Lesson membership records use/revision; introducedIn records first teaching.
-const teachingOrder:readonly Lesson[]=['trial','lesson-0','lesson-1','lesson-2','lesson-3'];
+const teachingOrder:readonly Lesson[]=['trial','lesson-0','lesson-1','lesson-2','lesson-3','lesson-4'];
 export const dictionary=allEntries.map(entry=>({...entry,introducedIn:teachingOrder.find(id=>entry.lessons.includes(id))!}));
 
 export function findWords(query: string, group = 'all', lesson: Lesson | 'all' = 'all') {
   const term = normalize(query);
-  return dictionary.filter(entry => (group === 'all' || entry.group === group) &&
-    (lesson === 'all' || entry.introducedIn === lesson) &&
-    (!term || [entry.english, entry.russian, entry.expansion ?? ''].some(value => normalize(value).includes(term))));
+  const results=dictionary
+    .filter(entry=>lesson==='all'||(lesson==='lesson-4'?entry.lessons.includes(lesson):entry.introducedIn===lesson))
+    .map(entry=>lesson==='lesson-4'?{...entry,group:'adjectives',russian:lesson4Translations.get(normalize(entry.english))!}:entry)
+    .filter(entry=>(group==='all'||entry.group===group)&&
+      (!term||[entry.english,entry.russian,entry.expansion??''].some(value=>normalize(value).includes(term))));
+  return lesson==='lesson-4'?results.sort((a,b)=>lesson4Terms.findIndex(([word])=>word===a.english)-lesson4Terms.findIndex(([word])=>word===b.english)):results;
 }

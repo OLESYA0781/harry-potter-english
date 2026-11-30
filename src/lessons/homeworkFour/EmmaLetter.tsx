@@ -1,7 +1,6 @@
 import { NotebookPen } from 'lucide-react';
 import { assetUrl } from '../../assetUrl';
-import { Done } from '../countries/Controls';
-import { emmaLetter, letterNotebookField } from './letter';
+import { emmaLetter } from './letter';
 import './emmaLetter.css';
 
 export default function EmmaLetter(){
@@ -23,11 +22,10 @@ export default function EmmaLetter(){
   <section className="hw4-emma-mission" aria-labelledby="hw4-emma-mission-title">
    <div className="hw4-emma-mission-heading"><span className="hw4-emma-notebook" aria-hidden="true"><NotebookPen size={42}/></span><h3 id="hw4-emma-mission-title">Your Mission</h3></div>
    <p className="hw4-emma-notebook-instruction">Write in your notebook.</p>
-   <p lang="ru">Выполни задание письменно в тетради.</p>
+   <p lang="ru">Выполни задание письменно в тетради. Напиши Эмме ответное письмо на английском языке. Ответь полными предложениями на все семь вопросов из её письма. Затем задай Эмме пять своих вопросов: об Австралии, еде, семье, выходных и любимых вещах — по одному вопросу на каждую тему.</p>
    <p>Write a letter to Emma. Answer all seven questions in full sentences.</p>
    <p>Ask Emma five questions about:</p>
    <ul><li>Australia;</li><li>food;</li><li>family;</li><li>weekends;</li><li>favourite things.</li></ul>
-   <div className="hw4-emma-completion" lang="ru"><Done id={letterNotebookField} label="Выполнено в тетради"/></div>
   </section>
  </section>;
 }

@@ -1,5 +1,3 @@
-export const letterNotebookField='creative/letter-emma/notebook-done';
-
 export const emmaLetter={
  greeting:'Dear Vika,',
  paragraphs:[

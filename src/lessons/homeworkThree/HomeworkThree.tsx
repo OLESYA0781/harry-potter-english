@@ -63,14 +63,6 @@ export default function HomeworkThree({ state, setState, canTeach }: LessonProps
       <strong>Do the task in your notebook.<span lang="ru">{translation}</span></strong>
     </div>;
   }
-  function done(part: string) {
-    const field = `notebook-${part}`;
-    return <label className="hw1-notebook-done">
-      <input type="checkbox" checked={state.answers[key(field)] === true}
-        onChange={event => save(field, event.target.checked)} />
-      Done in my notebook
-    </label>;
-  }
   function placeWord(field: string, word: string) {
     if (!wordBank.includes(word)) return;
     save(field, word);
@@ -100,19 +92,16 @@ export default function HomeworkThree({ state, setState, canTeach }: LessonProps
       {notebook()}
       <p><strong>Example</strong><br />She has a red bag. → They have red bags.</p>
       <Numbered items={plurals} />
-      {done('1B')}
     </>)}
 
     {section('2', 'Put the Words in the Correct Order', 'Put the words in the correct order to make sentences and questions.', <>
       {notebook()}
       <Numbered items={wordOrder} />
-      {done('2')}
     </>)}
 
     {section('3', 'Find and Correct the Mistakes', 'Each sentence has one or two mistakes. Find them and rewrite the sentence correctly.', <>
       {notebook()}
       <Numbered items={mistakes} />
-      {done('3')}
     </>)}
 
     {section('4A', 'Listening — Match', 'Listen to two people, Ralph and Yolanda. Match the people with pictures A–D.', <>
@@ -186,7 +175,6 @@ export default function HomeworkThree({ state, setState, canTeach }: LessonProps
       </div>
       <h3>Your task</h3>
       <Numbered items={questionPrompts} lang="ru" />
-      {done('5')}
     </>)}
   </main>;
 }

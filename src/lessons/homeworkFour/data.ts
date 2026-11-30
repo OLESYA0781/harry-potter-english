@@ -10,8 +10,3 @@ export const messages=[
  {name:'Wang',text:"No, i’m not I’m in the UK."},
 ] as const;
 export const tableRows=[['Ewa','{{1}}','Poland'],['{{2}}','Geneva','{{3}}'],['Noemi','{{4}}','Switzerland'],['{{5}}','{{6}}','China']] as const;
-export const profiles=[
- {id:'meera',name:'Meera',from:'Mumbai, India',now:'New York, USA'},
- {id:'patrick',name:'Patrick',from:'Birmingham, UK',now:'Poznan, Poland'},
- {id:'nina',name:'Nina',from:'Paris, France',now:'Mexico City, Mexico'},
-] as const;

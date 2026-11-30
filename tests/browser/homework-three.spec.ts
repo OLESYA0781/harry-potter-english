@@ -24,7 +24,7 @@ for (const width of [320, 390, 1440]) {
       const task = tasks.nth(index);
       await expect(task.locator('input:not([type=checkbox]), textarea, select, [draggable=true], [contenteditable=true]')).toHaveCount(0);
       await expect(task.getByText('Do the task in your notebook.', { exact: false })).toBeVisible();
-      await task.getByRole('checkbox', { name: 'Done in my notebook' }).check();
+      await expect(task.getByRole('checkbox')).toHaveCount(0);
     }
     await expect(tasks.first().getByRole('combobox')).toHaveCount(16);
     const articleOne = tasks.first().getByRole('combobox', { name: 'Sentence 14, article 1' });
@@ -66,9 +66,7 @@ for (const width of [320, 390, 1440]) {
     await answer.selectOption('False');
 
     await page.reload();
-    for (const check of await page.getByRole('checkbox', { name: 'Done in my notebook' }).all()) {
-      await expect(check).toBeChecked();
-    }
+    await expect(page.getByRole('checkbox', { name: 'Done in my notebook' })).toHaveCount(0);
     await expect(articleOne).toHaveValue('an');
     await expect(articleTwo).toHaveValue('a');
     await expect(match).toHaveValue('B');
@@ -97,8 +95,7 @@ test('restarting Trial Lesson preserves Lesson 3 homework answers', async ({ pag
   await page.goto('/#/homework/3');
   const article = page.getByRole('combobox', { name: 'Sentence 1, article 1', exact: true });
   await article.selectOption('an');
-  const mark = page.getByRole('checkbox', { name: 'Done in my notebook' }).first();
-  await mark.check();
+  await expect(page.getByRole('checkbox', { name: 'Done in my notebook' })).toHaveCount(0);
 
   await page.goto('/#/lessons/trial');
   await page.getByRole('button', { name: 'Start our adventure!' }).click();
@@ -108,5 +105,5 @@ test('restarting Trial Lesson preserves Lesson 3 homework answers', async ({ pag
 
   await page.goto('/#/homework/3');
   await expect(article).toHaveValue('an');
-  await expect(mark).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Done in my notebook' })).toHaveCount(0);
 });

@@ -5,7 +5,7 @@ import { readLesson,updateLesson } from '../progress';
 import { splitFields } from '../../progressFields';
 import { homeworkFourSummary,movedFields,ownFields,prefix,readAnswer,writeAnswers } from './model';
 import { messages,questionAnswers,tableRows } from './data';
-import { letterNotebookField } from './letter';
+const letterNotebookField='creative/letter-emma/notebook-done'; // Historical saved field, no longer exposed in the UI.
 describe('Homework Lesson 4',()=>{
  it('retains transferred answers at their original addresses and only revises the edited field',()=>{
   const before=updateLesson({...initial,answers:{otherHomework:'keep'}},lostBagLesson,old=>({...old,answers:{'lost-bag/v1/question/alice/name':'Keep my question','countries/v1/p19/5d/1':'old','countries/v1/p96/3/2':'What'}}));
@@ -21,22 +21,23 @@ describe('Homework Lesson 4',()=>{
   expect(messages).toHaveLength(8);expect(messages[4].text).toBe('No, I’m not I’m from Zurich.');expect(messages[7].text).toBe('No, i’m not I’m in the UK.');
   expect(messages.map(m=>m.text).join(' ')).toContain('warsaw');expect(messages.map(m=>m.text).join(' ')).toContain('switzerland');expect(messages.map(m=>m.text).join(' ')).toContain('I’m noemi');
   expect(tableRows.flat().join(' ').match(/\{\{\d+\}\}/g)).toHaveLength(6);expect(questionAnswers).toHaveLength(6);
-  expect(new Set([...movedFields,...ownFields]).size).toBe(43);
+  expect(new Set([...movedFields,...ownFields]).size).toBe(42);
  });
  it('counts only written work, does not prefill progress with the original editable chat',()=>{
   expect(homeworkFourSummary(initial).done).toBe(0);
   const answered=writeAnswers(initial,Object.fromEntries([...movedFields,...ownFields].map(id=>[id,'any ungraded answer'])));
-  expect(homeworkFourSummary(answered)).toMatchObject({done:43,total:44,percent:98});
+  expect(homeworkFourSummary(answered)).toMatchObject({done:42,total:42,percent:100});
   const completed=writeAnswers(answered,{[letterNotebookField]:true});
-  expect(homeworkFourSummary(completed)).toMatchObject({done:44,total:44,percent:100});
-  expect(homeworkFourSummary(writeAnswers(completed,{[letterNotebookField]:false}))).toMatchObject({done:43,total:44,percent:98});
+  expect(homeworkFourSummary(completed)).toMatchObject({done:42,total:42,percent:100});
+  expect(homeworkFourSummary(writeAnswers(completed,{[letterNotebookField]:false}))).toMatchObject({done:42,total:42,percent:100});
  });
- it('stores the notebook mark as one independent boolean without altering earlier answers',()=>{
-  const before=writeAnswers({...initial,answers:{previousHomework:'keep'}},{'p19/5d/1':'old','wb5/9/chat':'Keep my original chat.'});
-  const after=writeAnswers(before,{[letterNotebookField]:true});
-  expect(readAnswer(before,letterNotebookField)).toBeUndefined();expect(readAnswer(after,letterNotebookField)).toBe(true);
-  expect(readAnswer(after,'p19/5d/1')).toBe('old');expect(readAnswer(after,'wb5/9/chat')).toBe('Keep my original chat.');expect(after.answers.previousHomework).toBe('keep');
+ it('preserves historical notebook data when editing current answers without counting it as completion',()=>{
+  const before=writeAnswers({...initial,answers:{previousHomework:'keep'}},{'p19/5d/1':'old','wb5/9/chat':'Keep my original chat.',[letterNotebookField]:true});
+  const after=writeAnswers(before,{'wb5/8b/1':'My revised message.'});
+  expect(readAnswer(after,letterNotebookField)).toBe(true);expect(readAnswer(after,'p19/5d/1')).toBe('old');expect(after.answers.previousHomework).toBe('keep');
+  expect(homeworkFourSummary(before)).toMatchObject({done:1,total:42});expect(homeworkFourSummary(after)).toMatchObject({done:2,total:42});
+  expect(readAnswer(after,'wb5/9/chat')).toBe('Keep my original chat.');
   const a=splitFields(Object.fromEntries(Object.entries(before.answers).map(([id,value])=>['answers:'+id,value]))),b=splitFields(Object.fromEntries(Object.entries(after.answers).map(([id,value])=>['answers:'+id,value])));
-  expect(Object.keys(b).filter(id=>JSON.stringify(a[id])!==JSON.stringify(b[id]))).toEqual(['answers:'+prefix+letterNotebookField]);
+  expect(Object.keys(b).filter(id=>JSON.stringify(a[id])!==JSON.stringify(b[id]))).toEqual(['answers:'+prefix+'wb5/8b/1']);
  });
 });

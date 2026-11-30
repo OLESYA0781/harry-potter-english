@@ -10,7 +10,6 @@
 .hw4-emma-mission-heading {display:flex;align-items:center;gap:18px}.hw4-emma-mission-heading h3 {margin:0;font:700 clamp(26px,3vw,32px)/1.4 Georgia,serif}
 .hw4-emma-notebook {display:grid;place-items:center;flex-shrink:0;width:68px;height:68px;background:#ffe9aa;border:2px solid #bca25b;border-radius:18px;box-shadow:0 4px 0 #dbc98b;color:#305a42}
 .hw4-emma-mission p {margin:18px 0;line-height:1.7}.hw4-emma-mission .hw4-emma-notebook-instruction {font-weight:700;font-size:1.15em;margin-bottom:8px}.hw4-emma-mission [lang=ru] {color:#41593f}.hw4-emma-mission ul {padding-inline-start:1.5em}.hw4-emma-mission li {padding:4px 0}
-.hw4-emma-completion {padding-top:18px;margin-top:24px;border-top:1px solid #bdcfae}.hw4-emma-completion .ct-done {font-size:clamp(18px,2vw,22px);line-height:1.5;gap:12px;min-height:48px;cursor:pointer}.hw4-emma-completion input {width:26px;height:26px;flex-shrink:0;accent-color:#315f45}
 @media(max-width:600px){.hw4-emma-delivery{flex-direction:column-reverse;gap:0;padding:16px}.hw4-emma-delivery>img{width:100%;max-width:360px}.hw4-emma-address{width:100%;box-sizing:border-box;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0;font-size:21px;text-align:center}.hw4-emma-parchment{padding:26px 22px}.hw4-emma-questions{padding-inline-start:1.25em}.hw4-emma-questions li{padding-inline-start:3px}.hw4-emma-mission-heading{gap:12px}.hw4-emma-notebook{width:58px;height:58px}}
 .hw4-emma-parchment p {color:#3e4938}
 .hw4-emma-questions {list-style:decimal outside}

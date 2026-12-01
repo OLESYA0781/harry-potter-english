@@ -31,7 +31,7 @@ export function GapLines({id,lines,label}:{id:string;lines:readonly string[];lab
  })}</p>)}</div>;
 }
 // User requested recording labels only; never render a player or synthesize audio.
-export function Audio({track}:{track:TrackId}){return <p className="ct-audio" aria-label={`Required recording ${track}`}>Audio: <strong>{track}</strong></p>;}
+export function Audio({track}:{track:TrackId}){return <p className="ct-audio" aria-label={`Required recording ${track}`} lang="ru">Для выполнения задания включи аудио <strong>{track}</strong> — Speakout A1, {track.startsWith('VB') ? 'Vocabulary Bank' : 'Student’s Book'}.</p>;}
 
 export function BookLink({block,children}:{block:BlockId;children:ReactNode}){const {go}=useBook();return <button type="button" className="ct-book-link" onClick={()=>go(block)}>{children}</button>;}
 export function OriginalReference({page}:{page:92|96}){

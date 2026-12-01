@@ -23,7 +23,7 @@ function Numbered({ items, lang = 'en' }: { items: readonly ReactNode[]; lang?: 
 function ListeningAudio() {
   const [failed, setFailed] = useState(false);
   return <div className="hw3-audio">
-    <p>Audio 1.12</p>
+    <p lang="ru">Для выполнения задания включи аудио <strong>1.12</strong> в плеере ниже.</p>
     <audio aria-label="Audio 1.12" controls preload="metadata" src={audioUrl} onError={() => setFailed(true)} />
     {failed && <p lang="ru">Оригинальная аудиозапись пока недоступна.</p>}
   </div>;

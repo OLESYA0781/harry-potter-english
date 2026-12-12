@@ -1,3 +1,5 @@
+import Lesson2B from './family/Lesson2B';
+import { familySummary } from './family/model';
 import LessonFour from './countries/LessonFour';
 import { lessonFourSummary } from './countries/model';
 import BagLesson from './bags/BagLesson';
@@ -69,6 +71,9 @@ export const lostBagLesson: LessonDefinition = {
   addedAt: '2026-11-28T00:00:00Z', description: '', initialState: structuredClone(initial),
   Component: LessonFour, summarize: lessonFourSummary,
 };
+export const familyLesson: LessonDefinition = {
+ id:'lesson-2b',title:'Lesson 2B — Family and Friends',subtitle:'Семья и друзья',addedAt:'2026-12-12T00:00:00Z',description:'',initialState:structuredClone(initial),Component:Lesson2B,summarize:familySummary,
+};
 // Explicit display order shared by the main menu and lesson picker.
 // Keep Trial Lesson last; publication dates do not determine the teaching order.
-export const lessons: LessonDefinition[] = [lostBagLesson, villageLesson, mysteryLesson, presentSimpleLesson, toBeLesson, trialLesson];
+export const lessons: LessonDefinition[] = [familyLesson, lostBagLesson, villageLesson, mysteryLesson, presentSimpleLesson, toBeLesson, trialLesson];

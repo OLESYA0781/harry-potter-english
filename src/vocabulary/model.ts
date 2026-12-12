@@ -1,3 +1,4 @@
+import { lesson2bTerms } from './lesson2b';
 import entries from './entries.json';
 import { lesson3Terms } from './lesson3';
 import { sharedLessonTerms } from './sharedLessonTerms';
@@ -5,6 +6,7 @@ import { lesson4Terms } from './lesson4';
 
 export const vocabulary = entries;
 export const groups = [
+  { id: 'family', title: 'Family and People', russian: 'Семья и люди' },
   { id: 'adjectives', title: 'Common Adjectives', russian: 'Прилагательные' },
   { id: 'general', title: 'General Words', russian: 'Общие слова' },
   { id: 'places', title: 'Places in Town', russian: 'Места в городе' },
@@ -20,6 +22,7 @@ export const groups = [
 ] as const;
 
 export const vocabularyLessons = [
+  { id: 'lesson-2b', title: 'Lesson 2B', russian: 'Family and Friends' },
   { id: 'lesson-4', title: 'Lesson 4', russian: 'Прилагательные' },
   { id: 'lesson-3', title: 'Lesson 3', russian: 'Что у тебя в сумке?' },
   { id: 'lesson-2', title: 'Lesson 2', russian: 'Вопросы и артикли' },
@@ -31,12 +34,13 @@ export const vocabularyLessons = [
 export type Lesson = typeof vocabularyLessons[number]['id'];
 type DictionaryEntry = {
   id: string; english: string; russian: string; group: string;
-  lessons: readonly Lesson[]; expansion?: string;
+  lessons: readonly Lesson[]; expansion?: string; example?: string;
 };
 
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLocaleLowerCase().trim();
 
 const priorLessonWords: Record<Lesson, readonly string[]> = {
+  'lesson-2b': [],
   'lesson-4': [],
   trial: ['pupil','rich','clean','tired','to-paint','wall','to-sleep','to-write-a-letter','usually','sometimes',
     'after-school','porridge','language','literature','to-rest','to-spend-time-with-my-family','to-clean-my-room',
@@ -83,25 +87,32 @@ const previousEntries:readonly DictionaryEntry[]=[
 // Lesson 4 explicitly revises the requested adjectives. Reuse earlier entries,
 // preserving their first-lesson dictionaries and unique global search results.
 const lesson4Translations=new Map<string,string>(lesson4Terms);
-const allEntries:readonly DictionaryEntry[]=[
+const preFamilyEntries:readonly DictionaryEntry[]=[
  ...previousEntries.map(entry=>lesson4Translations.has(normalize(entry.english))?{...entry,lessons:[...entry.lessons,'lesson-4' as const]}:entry),
  ...lesson4Terms.filter(([english])=>!previousEntries.some(entry=>normalize(entry.english)===english)).map(([english,russian])=>({id:`lesson-4/${english}`,english,russian,group:'adjectives',lessons:['lesson-4' as const]})),
 ];
 
+const familyByWord=new Map(lesson2bTerms.map(([english,russian,example])=>[normalize(english),{english,russian,example}]));
+const allEntries:readonly DictionaryEntry[]=[
+ ...preFamilyEntries.map(entry=>familyByWord.has(normalize(entry.english))?{...entry,lessons:[...entry.lessons,'lesson-2b' as const]}:entry),
+ ...lesson2bTerms.filter(([english])=>!preFamilyEntries.some(entry=>normalize(entry.english)===normalize(english))).map(([english,russian,example])=>({id:`lesson-2b/${english.replaceAll(' ','-')}`,english,russian,example,group:'family',lessons:['lesson-2b' as const]})),
+];
 // Lesson membership records use/revision; introducedIn records first teaching.
-const teachingOrder:readonly Lesson[]=['trial','lesson-0','lesson-1','lesson-2','lesson-3','lesson-4'];
+const teachingOrder:readonly Lesson[]=['trial','lesson-0','lesson-1','lesson-2','lesson-3','lesson-4','lesson-2b'];
 export const dictionary=allEntries.map(entry=>({...entry,introducedIn:teachingOrder.find(id=>entry.lessons.includes(id))!}));
 
 export function findWords(query: string, group = 'all', lesson: Lesson | 'all' = 'all') {
   const term = normalize(query);
   const results=dictionary
-    .filter(entry=>lesson==='all'||(lesson==='lesson-3'||lesson==='lesson-4'?entry.lessons.includes(lesson):entry.introducedIn===lesson))
+    .filter(entry=>lesson==='all'||(lesson==='lesson-3'||lesson==='lesson-4'||lesson==='lesson-2b'?entry.lessons.includes(lesson):entry.introducedIn===lesson))
     .map(entry=>{
+      if(lesson==='lesson-2b'){const approved=familyByWord.get(normalize(entry.english))!;return {...entry,...approved,group:'family'};}
       const approved=lesson==='lesson-3'?lesson3ByWord.get(normalize(entry.english)):undefined;
       return approved?{...entry,group:approved.group,russian:approved.russian}:lesson==='lesson-4'?{...entry,group:'adjectives',russian:lesson4Translations.get(normalize(entry.english))!}:entry;
     })
     .filter(entry=>(group==='all'||entry.group===group)&&
       (!term||[entry.english,entry.russian,entry.expansion??''].some(value=>normalize(value).includes(term))));
+  if(lesson==='lesson-2b')return results.sort((a,b)=>lesson2bTerms.findIndex(([word])=>word===a.english)-lesson2bTerms.findIndex(([word])=>word===b.english));
   if(lesson==='lesson-3')return results.sort((a,b)=>lesson3Order.get(normalize(a.english))!-lesson3Order.get(normalize(b.english))!);
   return lesson==='lesson-4'?results.sort((a,b)=>lesson4Terms.findIndex(([word])=>word===a.english)-lesson4Terms.findIndex(([word])=>word===b.english)):results;
 }

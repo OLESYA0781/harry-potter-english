@@ -11,6 +11,7 @@ export default function MyVocabulary({lessonScope}:{lessonScope?:Lesson}) {
   const searchAcrossLessons=!lessonScope&&!!query.trim();
   const words = findWords(query, 'all', searchAcrossLessons?'all':lesson);
   const lessonWords = findWords('', 'all', lesson);
+  const showExamples=lesson==='lesson-2b'&&!searchAcrossLessons;
   const total = searchAcrossLessons?words.length:lessonWords.length;
   const visibleGroups=lesson==='lesson-3'&&!searchAcrossLessons?lesson3Groups:groups;
 
@@ -35,18 +36,18 @@ export default function MyVocabulary({lessonScope}:{lessonScope?:Lesson}) {
     <p className="vocab-results" role="status">Найдено: {words.length} из {total}</p>
     {words.length ? <table className="vocab-table">
       <caption className="vocab-sr-only">Английские слова и русский перевод</caption>
-      <thead><tr><th scope="col" lang="en">English</th><th scope="col" lang="ru">Русский перевод</th></tr></thead>
+      <thead><tr><th scope="col" lang="en">English</th><th scope="col" lang="ru">Русский перевод</th>{showExamples&&<th scope="col">Example</th>}</tr></thead>
       {visibleGroups.map(item => {
         const entries = words.filter(entry => entry.group === item.id);
         return entries.length ? <tbody key={item.id}>
-          <tr className="vocab-group-heading"><th colSpan={2} scope="rowgroup"><span lang="en">{item.title}</span><small lang="ru">{item.russian}</small></th></tr>
+          <tr className="vocab-group-heading"><th colSpan={showExamples?3:2} scope="rowgroup"><span lang="en">{item.title}</span><small lang="ru">{item.russian}</small></th></tr>
           {entries.map(entry => <tr className="vocab-entry" key={entry.id}>
             <th scope="row" lang="en">
               <span className="vocab-mobile-label" aria-hidden="true">English</span>{entry.english}
               {searchAcrossLessons&&<small className="vocab-expansion">{vocabularyLessons.find(l=>l.id===entry.introducedIn)?.title}</small>}
               {entry.expansion && <small className="vocab-expansion">{entry.expansion}</small>}
             </th>
-            <td lang="ru"><span className="vocab-mobile-label" aria-hidden="true">Русский перевод</span>{entry.russian}</td>
+            <td lang="ru"><span className="vocab-mobile-label" aria-hidden="true">Русский перевод</span>{entry.russian}</td>{showExamples&&<td lang="en"><span className="vocab-mobile-label" aria-hidden="true">Example</span>{entry.example}</td>}
           </tr>)}
         </tbody> : null;
       })}

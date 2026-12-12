@@ -11,7 +11,8 @@ describe('My Vocabulary content', () => {
     for (const word of dictionary) {
       expect(word.russian.trim()).not.toBe('');
       expect(word.lessons.length).toBeGreaterThan(0);
-      expect(word).not.toHaveProperty('example');
+      if(word.introducedIn!=='lesson-2b')expect(word).not.toHaveProperty('example');
+      else expect(word.example).toMatch(/[.!?]$/);
     }
     for (const { id } of vocabularyLessons) expect(findWords('', 'all', id).length).toBeGreaterThan(0);
   });

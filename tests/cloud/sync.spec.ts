@@ -1161,3 +1161,32 @@ test('Homework 4 keeps retired completion and Exercise 9 data while current answ
   expect(result.fields[record+'/~sync/answers/countries/v1/p19/5d/1']).toEqual(before.fields[record+'/~sync/answers/countries/v1/p19/5d/1']);expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
  }finally{await context.setOffline(false);await second.close();}
 });
+
+test('Lesson 2B keeps old lessons and synchronizes individual fields with offline recovery',async({page,context,browser})=>{
+ test.setTimeout(120000);
+ const location='/#/lessons/lesson-2b',record='answers:@vika/lesson/lesson-2b',base=record+'/~sync/answers/family-2b/v1/';
+ await rpc({}, {id:'family-seed',fields:{'answers:oldHomework':'Keep old homework','answers:@vika/lesson/lesson-4':{version:1,data:{...initial,answers:{'lost-bag/v1/question/alice/name':'Keep my warm-up'}}},'answers:@vika/lesson/lesson-1':{version:1,data:{...initial,answers:{old:'Keep Lesson 1'}}}}});
+ const before=(await serverRpc({},null,user,user)).fields;
+ await route(context);await login(page,location,'ddarya.rr@gmail.com');await sync(page);
+ const second=await browser.newContext();await route(second);
+ try{
+  const other=await second.newPage();await login(other,location,'ddarya.rr@gmail.com');
+  const status=page.locator('.cloud-entry-copy [role=status]');let release!:()=>void;mutationGate=new Promise(resolve=>{release=resolve;});
+  try{await page.getByLabel('Bag A — owner',{exact:true}).selectOption('Daniel');await expect.poll(()=>mutationGate===undefined).toBe(true);await expect(status).toHaveText('Saving...');}finally{release();}
+  await expect(status).toHaveText('Saved',{timeout:15000});await sync(page);await sync(other);await expect(other.getByLabel('Bag A — owner',{exact:true})).toHaveValue('Daniel');
+  await context.setOffline(true);await page.getByLabel('Bag B — owner',{exact:true}).selectOption('Oliver');await expect(status).toHaveText('Offline');
+  const pending=await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!).pending));expect(pending).toContain(base+'warmup/b');expect(pending).not.toContain(record);
+  await other.getByLabel('Bag D — owner',{exact:true}).selectOption('Emma');await sync(other);
+  await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
+  for(const device of [page,other]){await expect(device.getByLabel('Bag B — owner',{exact:true})).toHaveValue('Oliver');await expect(device.getByLabel('Bag D — owner',{exact:true})).toHaveValue('Emma');}
+  await page.getByLabel('Choose Lesson 2B block',{exact:true}).selectOption('plurals',{force:true});await sync(page);await sync(other);
+  await expect(other.getByLabel('Choose Lesson 2B block',{exact:true})).toHaveValue('plurals');
+  await page.locator('[data-answer-id="plural/write/1"]').fill('The women work at hospitals.');await sync(page);await sync(other);await expect(other.locator('[data-answer-id="plural/write/1"]')).toHaveValue('The women work at hospitals.');
+  await other.getByLabel('Choose Lesson 2B block',{exact:true}).selectOption('challenge',{force:true});await other.getByLabel('Sentence 2 is already correct',{exact:true}).check();await sync(other);await sync(page);await expect(page.getByLabel('Sentence 2 is already correct',{exact:true})).toBeChecked();
+  await page.reload();await sync(page);await expect(page.getByLabel('Sentence 2 is already correct',{exact:true})).toBeChecked();
+  const after=(await serverRpc({},null,user,user)).fields;
+  for(const [id,value] of Object.entries(before))expect(after[id]).toEqual(value);
+  expect(after[base+'warmup/a'].value).toBe('Daniel');expect(after[base+'plural/write/1'].revision).toBeGreaterThan(0);expect(after[base+'challenge/correct/2'].value).toBe(true);
+  expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
+ }finally{await context.setOffline(false);await second.close();}
+});

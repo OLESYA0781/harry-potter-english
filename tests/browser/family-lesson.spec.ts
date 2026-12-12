@@ -36,7 +36,10 @@ for(const width of [320,390,820,1440])test(`Family lesson layout, all responses 
    else if(await field.getAttribute('type')==='checkbox'){await field.check();saved[id]=true;}
    else {saved[id]=`My answer for ${id}`;await field.fill(saved[id] as string);}
   }
-  if(block==='pronunciation'){await page.getByRole('button',{name:'computer, syllable 2: pu',exact:true}).click();saved['stress/computer/syllable']='2';}
+  if(block==='pronunciation'){
+   for(const card of await page.locator('.f2-stress-grid>article').all())await expect(card.locator('.f2-syllables button')).toHaveText(['1','2','3','4']);
+   await page.getByRole('button',{name:'computer — stressed syllable 2',exact:true}).click();saved['stress/computer/syllable']='2';
+  }
   if(['warmup','vocabulary','detective'].includes(block))await page.locator('.f2-course').screenshot({path:`work/family-${block}-${width}.png`});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`page overflow in ${block}`).toBe(true);
  }
@@ -48,6 +51,7 @@ for(const width of [320,390,820,1440])test(`Family lesson layout, all responses 
    if(typeof saved[id]==='boolean')await expect(field).toBeChecked();else await expect(field).toHaveValue(saved[id] as string);
   }
  }
+ await go(page,'pronunciation');await expect(page.getByRole('button',{name:'computer — stressed syllable 2',exact:true})).toHaveAttribute('aria-pressed','true');
  await go(page,'possessive');await page.locator('.f2-heading .teacher-toggle').click();await expect(page.locator('.f2-heading .teacher-toggle')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.f2-teacher')).toContainText('Possessive; Is',{timeout:15000});await page.getByRole('button',{name:'Exit teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher')).toHaveCount(0);
  await page.goto('/#/vocabulary/lesson-2b');await expect(page.locator('.vocab-entry')).toHaveCount(30);await expect(page.locator('thead')).toContainText('Example');await page.getByRole('searchbox').fill('cousin');await expect(page.locator('.vocab-entry')).toContainText('двоюродный брат или двоюродная сестра');await expect(page.locator('.vocab-entry')).toContainText('My cousin lives in London.');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });

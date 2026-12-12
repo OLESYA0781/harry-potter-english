@@ -1,6 +1,6 @@
-# Lesson 2B — Family and Friends
+# Lesson 5 — Family and Friends
 
-Implementation date: 2026-12-12. Existing React/Vite project, new lesson ID `lesson-2b`, route `#/lessons/lesson-2b`. The original MP3s were uploaded to main before this work. The supplied detailed task specification is the source for exercise text; textbook pages 20–21 were not attached to this turn, so exact page-image correspondence is not claimed.
+Implementation date: 2026-12-12. Display renumbered to Lesson 5 at the owner’s request. Existing React/Vite project; published storage/route ID `lesson-2b` and route `#/lessons/lesson-2b` are retained so previous links and saved answers continue to work. The book’s original unit remains 2B. The original MP3s were uploaded to main before this work. The supplied detailed task specification is the source for exercise text; textbook pages 20–21 were not attached to this turn, so exact page-image correspondence is not claimed.
 
 ## Lesson content
 
@@ -85,3 +85,9 @@ Results are recorded after the final verification run. Browser/SQL integration u
 - `git diff --check` passed.
 
 No blocking implementation issue remains. Source caveat: the factual audio keys are developer-prepared from local recognition, not publisher-approved; the short Mia-age utterance has the recognition ambiguity described above. No claim is made to a perfect verbatim transcription, live production Supabase testing, or physical-device testing. No user passwords, IDs or saved data were changed.
+
+### Display-number and listening-table follow-up
+
+The site heading, main lesson picker/cards, lesson navigation labels, teacher notes label and My Vocabulary section now say **Lesson 5**. No saved record, answer ID, dictionary entry ID, route, artwork path or source recording was renamed. The block 9 table uses a fixed 110 px name column, four equally sized response columns and no-wrap row names. At narrow widths the existing stacked cards remain, with full names and no page-level horizontal overflow.
+
+Follow-up validation: production build, all 114 unit tests, 11 browser scenarios (including equal-column geometry and no-wrap names at 320/390/820/1440 px) and the existing SQL-backed two-context offline/sync scenario passed. No source audio, answer IDs or auth/sync code changed.

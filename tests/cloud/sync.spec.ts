@@ -1162,7 +1162,7 @@ test('Homework 4 keeps retired completion and Exercise 9 data while current answ
  }finally{await context.setOffline(false);await second.close();}
 });
 
-test('Lesson 2B keeps old lessons and synchronizes individual fields with offline recovery',async({page,context,browser})=>{
+test('Lesson 5 keeps old lessons and synchronizes individual fields with offline recovery',async({page,context,browser})=>{
  test.setTimeout(120000);
  const location='/#/lessons/lesson-2b',record='answers:@vika/lesson/lesson-2b',base=record+'/~sync/answers/family-2b/v1/';
  await rpc({}, {id:'family-seed',fields:{'answers:oldHomework':'Keep old homework','answers:@vika/lesson/lesson-4':{version:1,data:{...initial,answers:{'lost-bag/v1/question/alice/name':'Keep my warm-up'}}},'answers:@vika/lesson/lesson-1':{version:1,data:{...initial,answers:{old:'Keep Lesson 1'}}}}});
@@ -1179,10 +1179,10 @@ test('Lesson 2B keeps old lessons and synchronizes individual fields with offlin
   await other.getByLabel('Bag D — owner',{exact:true}).selectOption('Emma');await sync(other);
   await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
   for(const device of [page,other]){await expect(device.getByLabel('Bag B — owner',{exact:true})).toHaveValue('Oliver');await expect(device.getByLabel('Bag D — owner',{exact:true})).toHaveValue('Emma');}
-  await page.getByLabel('Choose Lesson 2B block',{exact:true}).selectOption('plurals',{force:true});await sync(page);await sync(other);
-  await expect(other.getByLabel('Choose Lesson 2B block',{exact:true})).toHaveValue('plurals');
+  await page.getByLabel('Choose Lesson 5 block',{exact:true}).selectOption('plurals',{force:true});await sync(page);await sync(other);
+  await expect(other.getByLabel('Choose Lesson 5 block',{exact:true})).toHaveValue('plurals');
   await page.locator('[data-answer-id="plural/write/1"]').fill('The women work at hospitals.');await sync(page);await sync(other);await expect(other.locator('[data-answer-id="plural/write/1"]')).toHaveValue('The women work at hospitals.');
-  await other.getByLabel('Choose Lesson 2B block',{exact:true}).selectOption('challenge',{force:true});await other.getByLabel('Sentence 2 is already correct',{exact:true}).check();await sync(other);await sync(page);await expect(page.getByLabel('Sentence 2 is already correct',{exact:true})).toBeChecked();
+  await other.getByLabel('Choose Lesson 5 block',{exact:true}).selectOption('challenge',{force:true});await other.getByLabel('Sentence 2 is already correct',{exact:true}).check();await sync(other);await sync(page);await expect(page.getByLabel('Sentence 2 is already correct',{exact:true})).toBeChecked();
   await page.reload();await sync(page);await expect(page.getByLabel('Sentence 2 is already correct',{exact:true})).toBeChecked();
   const after=(await serverRpc({},null,user,user)).fields;
   for(const [id,value] of Object.entries(before))expect(after[id]).toEqual(value);

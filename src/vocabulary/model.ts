@@ -22,7 +22,7 @@ export const groups = [
 ] as const;
 
 export const vocabularyLessons = [
-  { id: 'lesson-2b', title: 'Lesson 2B', russian: 'Family and Friends' },
+  { id: 'lesson-2b', title: 'Lesson 5', russian: 'Family and Friends' },
   { id: 'lesson-4', title: 'Lesson 4', russian: 'Прилагательные' },
   { id: 'lesson-3', title: 'Lesson 3', russian: 'Что у тебя в сумке?' },
   { id: 'lesson-2', title: 'Lesson 2', russian: 'Вопросы и артикли' },

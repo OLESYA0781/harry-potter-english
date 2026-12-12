@@ -71,8 +71,9 @@ export const lostBagLesson: LessonDefinition = {
   addedAt: '2026-11-28T00:00:00Z', description: '', initialState: structuredClone(initial),
   Component: LessonFour, summarize: lessonFourSummary,
 };
+// Keep the published storage ID: renumbering the display must not orphan saved answers.
 export const familyLesson: LessonDefinition = {
- id:'lesson-2b',title:'Lesson 2B — Family and Friends',subtitle:'Семья и друзья',addedAt:'2026-12-12T00:00:00Z',description:'',initialState:structuredClone(initial),Component:Lesson2B,summarize:familySummary,
+ id:'lesson-2b',title:'Lesson 5 — Family and Friends',subtitle:'Семья и друзья',addedAt:'2026-12-12T00:00:00Z',description:'',initialState:structuredClone(initial),Component:Lesson2B,summarize:familySummary,
 };
 // Explicit display order shared by the main menu and lesson picker.
 // Keep Trial Lesson last; publication dates do not determine the teaching order.

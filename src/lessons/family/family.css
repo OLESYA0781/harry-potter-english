@@ -6,3 +6,10 @@
 @media(prefers-reduced-motion:no-preference){.f2-main{animation:f2-reveal .25s ease-out}.f2-course button{transition:background .15s,box-shadow .15s}@keyframes f2-reveal{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 
 .f2-mobile-topics{display:none}@media(max-width:720px){.f2-mobile-topics{display:block;border:1px solid #d5dac4;border-radius:12px;padding:13px;background:#f2f4e3}.f2-mobile-topics summary{cursor:pointer}.f2-mobile-topics a{display:block;padding:9px 5px;text-decoration:none;font-size:17px}}
+
+/* Equal-width answer columns; names must remain readable on one line. */
+.f2-listening-table table{table-layout:fixed;min-width:800px}
+.f2-listening-table .f2-listening-name{width:110px}
+.f2-listening-table th:first-child{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.f2-listening-table input{min-width:0;width:100%;display:block}
+@media(max-width:720px){.f2-listening-table table{min-width:0}.f2-listening-table colgroup{display:none}.f2-listening-table th:first-child{white-space:nowrap}}

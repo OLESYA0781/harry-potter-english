@@ -8,9 +8,10 @@ import { dictionary,findWords } from '../../vocabulary/model';
 import { lesson2bTerms } from '../../vocabulary/lesson2b';
 import { answerIds,challengeCorrect,familySummary,key,oralIds,validBlock } from './model';
 import { bags,blocks,characters,detectiveQuestions,missingPeople,possessiveChoices,stressWords } from './data';
-describe('Lesson 2B Family and Friends',()=>{
+describe('Lesson 5 Family and Friends',()=>{
  it('adds the lesson first and keeps every prior lesson in its existing order',()=>{
   expect(lessons.map(l=>l.id)).toEqual(['lesson-2b','lesson-4','lesson-3','lesson-2','lesson-1','lesson-0','trial']);
+  expect(familyLesson.title).toBe('Lesson 5 — Family and Friends');
   expect(blocks).toHaveLength(11);expect(blocks[2][0]).toBe('plurals');expect(blocks[3][0]).toBe('possessive');
   expect(validBlock('unknown')).toBe('warmup');expect(validBlock('listening')).toBe('listening');
   expect(characters).toHaveLength(4);expect(bags).toHaveLength(4);expect(detectiveQuestions).toHaveLength(8);

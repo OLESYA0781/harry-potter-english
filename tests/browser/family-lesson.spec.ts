@@ -1,10 +1,10 @@
 import type {Page} from '@playwright/test';
-async function go(page:Page,block:string){const select=page.getByLabel('Choose Lesson 2B block',{exact:true});if(await select.isVisible())await select.selectOption(block);else await page.locator(`.f2-sidebar button[data-block="${block}"]`).click();}
+async function go(page:Page,block:string){const select=page.getByLabel('Choose Lesson 5 block',{exact:true});if(await select.isVisible())await select.selectOption(block);else await page.locator(`.f2-sidebar button[data-block="${block}"]`).click();}
 import { test,expect } from '@playwright/test';
 import { blocks } from '../../src/lessons/family/data';
 for(const width of [320,390,820,1440])test(`Family lesson layout, all responses and navigation at ${width}`,async({page})=>{
  test.setTimeout(120000);await page.setViewportSize({width,height:1000});await page.goto('/#/lessons/lesson-2b');
- await expect(page.getByRole('heading',{name:'Lesson 2B Family and Friends'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Lesson 5 Family and Friends'})).toBeVisible();
  await page.locator('.lesson-menu:not(.homework-menu)>summary').click();await expect(page.locator('.lesson-menu:not(.homework-menu) li a').first()).toHaveAttribute('href','#/lessons/lesson-2b');await page.locator('.lesson-menu:not(.homework-menu)>summary').click();
  await expect(page.locator('.f2-character')).toHaveCount(4);await expect(page.locator('.f2-bag')).toHaveCount(4);
  const saved:Record<string,string|boolean>={};
@@ -26,6 +26,16 @@ for(const width of [320,390,820,1440])test(`Family lesson layout, all responses 
    await page.locator('.f2-tree-dock>summary').click();await expect(page.locator('.f2-tree-dock')).toHaveAttribute('open','');await page.locator('.f2-tree-dock>summary').click();
   }
   if(block==='challenge')await expect(page.locator('.f2-main textarea')).toHaveCount(12);
+  if(block==='listening'){
+   const names=page.locator('.f2-listening-table tbody th');await expect(names).toHaveText(['Mia','Jessica','Justin','Emma','David']);
+   for(const name of await names.all())await expect(name).toHaveCSS('white-space','nowrap');
+   if(width>720){
+    const widths=await page.locator('.f2-listening-table tbody tr').first().locator('td').evaluateAll(cells=>cells.map(cell=>cell.getBoundingClientRect().width));
+    expect(Math.max(...widths)-Math.min(...widths)).toBeLessThan(1);
+    expect(await names.first().evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(110,0);
+   }
+  }
+
   if(block==='missing'){
    await expect(page.locator('.f2-person-card input')).toHaveCount(6);
    await expect(page.locator('.f2-person-card')).not.toContainText(['Sarah is','Pizza','Chef','How old is Alice?']);
@@ -43,7 +53,7 @@ for(const width of [320,390,820,1440])test(`Family lesson layout, all responses 
   if(['warmup','vocabulary','detective'].includes(block))await page.locator('.f2-course').screenshot({path:`work/family-${block}-${width}.png`});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`page overflow in ${block}`).toBe(true);
  }
- await page.reload();await expect(page.getByLabel('Choose Lesson 2B block',{exact:true})).toHaveValue('interview');
+ await page.reload();await expect(page.getByLabel('Choose Lesson 5 block',{exact:true})).toHaveValue('interview');
  for(const [block] of blocks){
   await go(page,block);
   for(const field of await page.locator('.f2-main [data-answer-id]').all()){

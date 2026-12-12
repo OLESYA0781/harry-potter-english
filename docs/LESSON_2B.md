@@ -9,7 +9,7 @@ Implementation date: 2026-12-12. Existing React/Vite project, new lesson ID `les
 3. Regular and irregular plurals, five noun/verb comparisons, ten sentence transformations and eight correction items. Before possessive ’s.
 4. Possessive ’s: theory, rules, apostrophe placement and contrast with is; eight phrase tasks, ten separately saved ’s meaning choices across eight sentences, eight corrections.
 5. The Mystery Family Album: nine original character portraits, three generations, eight full-sentence questions, six speaker riddles, three oral learner riddles. James/Sophie both accepted for “Our daughter is seven”; Emma/Oliver can speak for both siblings. An expandable sticky reference keeps the tree available during answers, with horizontal scrolling and larger portraits on small screens.
-6. Syllables and stress: 15 words, separate syllable count and stress selections; original recording 2.04.
+6. Syllables and stress: 15 undivided words, separate syllable count and stress-number selections; original recording 2.04. Student cards show the same four stress-number choices for every word, without spelling fragments or a revealing number of buttons. Syllable divisions remain only in Teacher’s Mode; existing answer IDs and saved values are unchanged.
 7. Possessive adjectives: full pronoun table, six linked examples, five short-form contrasts.
 8. Grammar Challenge: twelve full-sentence corrections, each with a separate saved “already correct” choice. No automatic marking.
 9. An International Family: original recording 2.05, three initial questions, 20 optional fact cells, eight T/F choices, five full-sentence answers. Missing audio facts can remain blank. A learner-controlled table-reviewed flag records completion without requiring invented facts.

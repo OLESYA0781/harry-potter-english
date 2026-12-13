@@ -1,0 +1,7 @@
+// Development-only viewer fixture. This existing image is NOT the Task 5 illustration.
+import {createRoot} from 'react-dom/client';
+import MagicalFamily from '../../src/lessons/homeworkFive/MagicalFamily';
+import '../../src/style.css';
+import '../../src/lessons/family/family.css';
+import '../../src/lessons/homeworkFive/homeworkFive.css';
+createRoot(document.getElementById('root')!).render(<main className="hw5-course"><MagicalFamily src="/images/magic-room.webp"/></main>);

@@ -2,6 +2,8 @@ import { lazy,Suspense,useState } from 'react';
 import type { LessonProps } from '../types';
 import { FamilyContext } from '../family/Controls';
 import Listening from '../family/Listening';
+import MagicalFamily from './MagicalFamily';
+import {assetUrl} from '../../assetUrl';
 import { FamilyRiddles,FamilyBlog,FamilyChat } from './Extensions';
 import { homeworkFiveSummary,readAnswer,writeAnswers } from './model';
 import '../family/family.css';
@@ -22,8 +24,9 @@ export default function HomeworkFive({state,setState,canTeach=false}:LessonProps
  <nav className="hw5-parts" aria-label="Homework 5 parts">{['First Listening','Second Listening','True or False','Answer the questions'].map((title,i)=><a key={title} href={`#f2-listening-${'abcd'[i]}`} onClick={e=>{e.preventDefault();document.getElementById(`f2-listening-${'abcd'[i]}`)?.scrollIntoView({block:'start',behavior:'smooth'});}}>Part {'ABCD'[i]} · {title}</a>)}</nav>
  <section id="hw5-task-1" aria-labelledby="hw5-task-1-title"><h2 id="hw5-task-1-title">Task 1. Listening — An International Family</h2><Listening/></section>
  {teacher&&<Suspense fallback={<p>Loading teacher notes…</p>}><TeacherAnswers block="listening"/></Suspense>}
- <nav className="hw5-parts" aria-label="Homework 5 new tasks">{[['2','Family Riddles'],['3','The Family Blog'],['4','The Secret Interview — Family Chat']].map(([number,title])=><a key={number} href={`#f2-hw5-task-${number}`} onClick={e=>{e.preventDefault();document.getElementById(`f2-hw5-task-${number}`)?.scrollIntoView({block:'start',behavior:'smooth'});}}>Task {number} · {title}</a>)}</nav>
+ <nav className="hw5-parts" aria-label="Homework 5 new tasks">{[['2','Family Riddles'],['3','The Family Blog'],['4','The Secret Interview — Family Chat'],['5','My Magical Family — Speaking Challenge']].map(([number,title])=><a key={number} href={`#f2-hw5-task-${number}`} onClick={e=>{e.preventDefault();document.getElementById(`f2-hw5-task-${number}`)?.scrollIntoView({block:'start',behavior:'smooth'});}}>Task {number} · {title}</a>)}</nav>
  <FamilyRiddles/><FamilyBlog/><FamilyChat/>
  {teacher&&<Suspense fallback={<p>Loading teacher notes…</p>}><ExtensionTeacherAnswers/></Suspense>}
+ <MagicalFamily src={assetUrl('/art/homework-lesson-5/magical-family.png')}/>
  </main></div></FamilyContext.Provider>;
 }

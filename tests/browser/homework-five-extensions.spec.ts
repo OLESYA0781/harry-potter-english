@@ -6,7 +6,7 @@ for(const width of [320,390,820,1440])test(`Homework 5 Tasks 2–4, chat growth 
  test.setTimeout(90000);
  await page.addInitScript(state=>{if(!localStorage.getItem('hogwarts-english-v1'))localStorage.setItem('hogwarts-english-v1',JSON.stringify({version:3,data:state}));},{...initial,answers:{oldHomework:'Keep old work','@vika/lesson/lesson-2b':{version:1,data:{...initial,answers:{[key('listening/first/1')]:'Keep original listening',[key('listening/tf/2')]:'True'}}}}});
  await page.setViewportSize({width,height:1000});await page.goto('/#/homework/5');
- expect(await page.locator('.f2-main>section').evaluateAll(sections=>sections.map(section=>section.id))).toEqual(['hw5-task-1','f2-hw5-task-2','f2-hw5-task-3','f2-hw5-task-4']);
+ expect(await page.locator('.f2-main>section').evaluateAll(sections=>sections.map(section=>section.id))).toEqual(['hw5-task-1','f2-hw5-task-2','f2-hw5-task-3','f2-hw5-task-4','f2-hw5-task-5']);
  const task2=page.locator('#f2-hw5-task-2'),task3=page.locator('#f2-hw5-task-3'),task4=page.locator('#f2-hw5-task-4');
  await expect(task2.locator('input')).toHaveCount(10);await expect(task2.locator('select,datalist,input[type=radio]')).toHaveCount(0);await expect(task2.locator('li>p')).toHaveText(riddles);
  await expect(task3.locator('input')).toHaveCount(12);await expect(task3.locator('.hw5-blog-gap sup')).toHaveText(Array.from({length:12},(_,i)=>`(${i+1})`));await expect(task3.locator('.hw5-word-bank')).toHaveText(possessiveWords.join(' / '));

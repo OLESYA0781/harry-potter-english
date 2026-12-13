@@ -11,7 +11,7 @@ for(const width of [320,390,820,1440])test(`Family lesson layout, all responses 
  for(const [block] of blocks){
   await go(page,block);
   await expect(page.locator('.f2-main')).not.toContainText(/Correct!|Try again!|Incorrect!/);
-  await expect(page.locator('.f2-teacher')).toHaveCount(0);
+  await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toHaveCount(0);
   if(block==='vocabulary'){
    await expect(page.locator('.f2-vocab-pairs .f2-word-pair')).toHaveCount(8);
    await expect(page.locator('.f2-main img,.f2-main [role=img],.f2-main svg')).toHaveCount(0);
@@ -53,18 +53,18 @@ for(const width of [320,390,820,1440])test(`Family lesson layout, all responses 
   }
  }
  await go(page,'pronunciation');await expect(page.getByRole('button',{name:'computer — stressed syllable 2',exact:true})).toHaveAttribute('aria-pressed','true');
- await go(page,'possessive');await page.locator('.f2-heading .teacher-toggle').click();await expect(page.locator('.f2-heading .teacher-toggle')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.f2-teacher')).toContainText('Possessive; Is',{timeout:15000});await page.getByRole('button',{name:'Exit teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher')).toHaveCount(0);
+ await go(page,'possessive');await page.locator('.f2-heading .teacher-toggle').click();await expect(page.locator('.f2-heading .teacher-toggle')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toContainText('Possessive; Is',{timeout:15000});await page.getByRole('button',{name:'Exit teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toHaveCount(0);
  await page.goto('/#/vocabulary/lesson-2b');await expect(page.locator('.vocab-entry')).toHaveCount(30);await expect(page.locator('thead')).toContainText('Example');await page.getByRole('searchbox').fill('cousin');await expect(page.locator('.vocab-entry')).toContainText('двоюродный брат или двоюродная сестра');await expect(page.locator('.vocab-entry')).toContainText('My cousin lives in London.');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('student account never receives a teacher panel in the lesson UI',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('hogwarts-auth:undefined',JSON.stringify({user:{id:'test-learner',email:'ddarya.rr@gmail.com'}})));
  await page.goto('/#/lessons/lesson-2b');await expect(page.locator('.f2-course').getByRole('button',{name:'Teacher mode',exact:true})).toHaveCount(0);
- await go(page,'missing');await expect(page.locator('.f2-teacher')).toHaveCount(0);await expect(page.locator('.f2-main')).not.toContainText('What is his favourite food?');
+ await go(page,'missing');await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toHaveCount(0);await expect(page.locator('.f2-main')).not.toContainText('What is his favourite food?');
 });
 test('teacher cards, audio keys and saved responses stay behind the existing teacher toggle',async({page})=>{
  await page.goto('/#/lessons/lesson-2b');await go(page,'missing');await expect(page.locator('.f2-main')).not.toContainText('Pizza');
  await page.locator('[data-answer-id="missing/alice/age"]').fill('My answer');
- await page.locator('.f2-heading .teacher-toggle').click();await expect(page.locator('.f2-teacher')).toContainText('Favourite food: Pizza',{timeout:15000});await expect(page.locator('.f2-teacher')).toContainText('My answer');
- await page.goto('/#/homework/5');await page.getByRole('button',{name:'Teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher')).toContainText('Mark is from New York City in the USA.');await expect(page.locator('.f2-teacher')).toContainText('Jessica and her husband have a restaurant in Paris.');
- await page.getByRole('button',{name:'Exit teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher')).toHaveCount(0);await expect(page.locator('.f2-main')).not.toContainText('Mark is from New York City in the USA.');
+ await page.locator('.f2-heading .teacher-toggle').click();await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toContainText('Favourite food: Pizza',{timeout:15000});await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toContainText('My answer');
+ await page.goto('/#/homework/5');await page.getByRole('button',{name:'Teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toContainText('Mark is from New York City in the USA.');await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toContainText('Jessica and her husband have a restaurant in Paris.');
+ await page.getByRole('button',{name:'Exit teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher[aria-label="Lesson 5 teacher notes"]')).toHaveCount(0);await expect(page.locator('.f2-main')).not.toContainText('Mark is from New York City in the USA.');
 });

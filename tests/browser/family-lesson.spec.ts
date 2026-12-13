@@ -26,15 +26,6 @@ for(const width of [320,390,820,1440])test(`Family lesson layout, all responses 
    await page.locator('.f2-tree-dock>summary').click();await expect(page.locator('.f2-tree-dock')).toHaveAttribute('open','');await page.locator('.f2-tree-dock>summary').click();
   }
   if(block==='challenge')await expect(page.locator('.f2-main textarea')).toHaveCount(12);
-  if(block==='listening'){
-   const names=page.locator('.f2-listening-table tbody th');await expect(names).toHaveText(['Mia','Jessica','Justin','Emma','David']);
-   for(const name of await names.all())await expect(name).toHaveCSS('white-space','nowrap');
-   if(width>720){
-    const widths=await page.locator('.f2-listening-table tbody tr').first().locator('td').evaluateAll(cells=>cells.map(cell=>cell.getBoundingClientRect().width));
-    expect(Math.max(...widths)-Math.min(...widths)).toBeLessThan(1);
-    expect(await names.first().evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(110,0);
-   }
-  }
 
   if(block==='missing'){
    await expect(page.locator('.f2-person-card input')).toHaveCount(6);
@@ -74,6 +65,6 @@ test('teacher cards, audio keys and saved responses stay behind the existing tea
  await page.goto('/#/lessons/lesson-2b');await go(page,'missing');await expect(page.locator('.f2-main')).not.toContainText('Pizza');
  await page.locator('[data-answer-id="missing/alice/age"]').fill('My answer');
  await page.locator('.f2-heading .teacher-toggle').click();await expect(page.locator('.f2-teacher')).toContainText('Favourite food: Pizza',{timeout:15000});await expect(page.locator('.f2-teacher')).toContainText('My answer');
- await go(page,'listening');await expect(page.locator('.f2-teacher')).toContainText('Mark is from New York City in the USA.');await expect(page.locator('.f2-teacher')).toContainText('Jessica and her husband have a restaurant in Paris.');
- await page.locator('.f2-heading .teacher-toggle').click();await expect(page.locator('.f2-teacher')).toHaveCount(0);await expect(page.locator('.f2-main')).not.toContainText('Mark is from New York City in the USA.');
+ await page.goto('/#/homework/5');await page.getByRole('button',{name:'Teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher')).toContainText('Mark is from New York City in the USA.');await expect(page.locator('.f2-teacher')).toContainText('Jessica and her husband have a restaurant in Paris.');
+ await page.getByRole('button',{name:'Exit teacher mode',exact:true}).click();await expect(page.locator('.f2-teacher')).toHaveCount(0);await expect(page.locator('.f2-main')).not.toContainText('Mark is from New York City in the USA.');
 });

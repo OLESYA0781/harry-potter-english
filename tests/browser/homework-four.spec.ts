@@ -2,7 +2,7 @@ import { test,expect } from '@playwright/test';
 for(const width of [320,390,820,1440])test(`Homework 4 original tasks and restoration at ${width}`,async({page})=>{
  await page.setViewportSize({width,height:1000});await page.goto('/#/homework/4');
  await expect(page.getByRole('heading',{name:'Homework — Lesson 4',exact:true})).toBeVisible();
- await page.locator('.homework-menu > summary').click();await expect(page.locator('.homework-menu a').first()).toHaveAttribute('href','#/homework/4');await page.locator('.homework-menu > summary').click();
+ await page.locator('.homework-menu > summary').click();await expect(page.locator('.homework-menu a').first()).toHaveAttribute('href','#/homework/5');await page.locator('.homework-menu > summary').click();
  await expect(page.locator('.hw4-part')).toHaveCount(5);await expect(page.locator('.ct-exercise h2')).toHaveCount(7);
  await expect(page.locator('.ct-blog')).toContainText('Francisca');await expect(page.locator('.ct-blog')).toContainText('Finn');await expect(page.locator('.ct-blog strong')).toHaveText(['big','small','old','cold','tired','friendly']);
  for(const month of ['MAY','JUNE','JULY'])await expect(page.locator('.ct-blog')).toContainText(month);

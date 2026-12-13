@@ -11,7 +11,6 @@ import Possessive from './Possessive';
 import Detective from './Detective';
 import Pronunciation from './Pronunciation';
 import Adjectives from './Adjectives';
-import Listening from './Listening';
 import { Interview, Missing } from './Speaking';
 import './family.css';
 const TeacherAnswers=lazy(()=>import('./TeacherAnswers'));
@@ -21,10 +20,10 @@ const subtopics:Record<BlockId,readonly [string,string][]>= {
  plurals:[['plural-regular','Regular plurals'],['plural-irregular','Irregular plurals'],['plural-changes','Grammar changes'],['plural-write','Change the sentences'],['plural-fix','Correct the mistakes']],
  possessive:[['poss-theory','Theory'],['poss-rules','Rules'],['poss-is','Possessive or is?'],['poss-phrases','Make phrases'],['poss-meaning','Choose the meaning'],['poss-fix','Correct the mistakes']],
  detective:[['detective-a','Answer the questions'],['detective-b','Who is speaking?'],['detective-c','Your own riddles']],
- pronunciation:[['pronunciation','Syllables and stress']],adjectives:[['adj-theory','Personal and possessive'],['adj-contrast','Short forms']],challenge:[['challenge','Find and correct']],listening:[['listening-a','First listening'],['listening-b','Second listening'],['listening-c','True or False'],['listening-d','Answer the questions']],missing:[['missing','Student’s card']],interview:[['interview','Interview topics']],
+ pronunciation:[['pronunciation','Syllables and stress']],adjectives:[['adj-theory','Personal and possessive'],['adj-contrast','Short forms']],challenge:[['challenge','Find and correct']],missing:[['missing','Student’s card']],interview:[['interview','Interview topics']],
 };
 function Challenge(){return <Section id="challenge" title="8. Grammar Challenge — Find and Correct"><SentenceList id="challenge/write" items={challengeSentences} instruction="Find and correct the mistakes. Some sentences are correct. Write corrected sentences in full, or mark a sentence as already correct." correct/></Section>;}
-const components={warmup:Warmup,vocabulary:Vocabulary,plurals:Plurals,possessive:Possessive,detective:Detective,pronunciation:Pronunciation,adjectives:Adjectives,challenge:Challenge,listening:Listening,missing:Missing,interview:Interview};
+const components={warmup:Warmup,vocabulary:Vocabulary,plurals:Plurals,possessive:Possessive,detective:Detective,pronunciation:Pronunciation,adjectives:Adjectives,challenge:Challenge,missing:Missing,interview:Interview};
 export default function Lesson2B({state,setState,canTeach=false}:LessonProps){
  const [requested,setRequested]=useState(false),teacher=canTeach&&requested;
  const read=(id:string)=>state.answers[key(id)];

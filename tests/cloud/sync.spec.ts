@@ -1190,3 +1190,29 @@ test('Lesson 5 keeps old lessons and synchronizes individual fields with offline
   expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
  }finally{await context.setOffline(false);await second.close();}
 });
+
+test('Homework 5 retains original listening revisions and merges offline answers across two browsers',async({page,context,browser})=>{
+ test.setTimeout(120000);
+ const location='/#/homework/5',record='answers:@vika/lesson/lesson-2b',base=record+'/~sync/answers/family-2b/v1/';
+ await rpc({}, {id:'hw5-original-listening',fields:{[record]:{version:1,data:{...initial,answers:{'family-2b/v1/ui/block':'listening','family-2b/v1/listening/first/1':'Original listening answer','family-2b/v1/listening/table/mia/0':'8','family-2b/v1/listening/tf/2':'True','family-2b/v1/plural/write/1':'Keep old grammar'}}},'answers:oldHomework':'Keep old homework'}});
+ const before=(await serverRpc({},null,user,user)).fields;
+ await route(context);await login(page,location,'ddarya.rr@gmail.com');await sync(page);
+ await expect(page.locator('[data-answer-id="listening/first/1"]')).toHaveValue('Original listening answer');await expect(page.getByLabel('Mia — Age',{exact:true})).toHaveValue('8');
+ const second=await browser.newContext();await route(second);
+ try{
+  const other=await second.newPage();await login(other,location,'ddarya.rr@gmail.com');
+  const status=page.locator('.cloud-entry-copy [role=status]');let release!:()=>void;mutationGate=new Promise(resolve=>{release=resolve;});
+  try{await page.locator('[data-answer-id="listening/answers/1"]').fill('My own full answer.');await expect.poll(()=>mutationGate===undefined).toBe(true);await expect(status).toHaveText('Saving...');}finally{release();}
+  await expect(status).toHaveText('Saved',{timeout:15000});await sync(page);await sync(other);await expect(other.locator('[data-answer-id="listening/answers/1"]')).toHaveValue('My own full answer.');
+  await context.setOffline(true);await page.locator('[data-answer-id="listening/first/2"]').fill('My offline answer');await expect(status).toHaveText('Offline');
+  const pending=await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!).pending));expect(pending).toEqual([base+'listening/first/2']);expect(pending).not.toContain(record);
+  await other.getByLabel('Jessica — Job or studies',{exact:true}).fill('A different field');await other.getByLabel('Listening statement 1',{exact:true}).selectOption('False');await sync(other);
+  await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
+  for(const device of [page,other]){await expect(device.locator('[data-answer-id="listening/first/2"]')).toHaveValue('My offline answer');await expect(device.getByLabel('Jessica — Job or studies',{exact:true})).toHaveValue('A different field');await expect(device.getByLabel('Listening statement 1',{exact:true})).toHaveValue('False');}
+  await other.reload();await sync(other);await expect(other.locator('[data-answer-id="listening/first/1"]')).toHaveValue('Original listening answer');
+  const after=(await serverRpc({},null,user,user)).fields;for(const [id,value] of Object.entries(before))expect(after[id]).toEqual(value);
+  expect(after[base+'listening/first/2'].value).toBe('My offline answer');expect(after[base+'listening/table/jessica/2'].revision).toBeGreaterThan(0);
+  expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
+  await page.goto('/#/lessons/lesson-2b');await expect(page.getByLabel('Choose Lesson 5 block',{exact:true})).toHaveValue('missing');await expect(page.locator('audio')).toHaveCount(0);
+ }finally{await context.setOffline(false);await second.close();}
+});

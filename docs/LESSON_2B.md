@@ -91,3 +91,7 @@ No blocking implementation issue remains. Source caveat: the factual audio keys 
 The site heading, main lesson picker/cards, lesson navigation labels, teacher notes label and My Vocabulary section now say **Lesson 5**. No saved record, answer ID, dictionary entry ID, route, artwork path or source recording was renamed. The block 9 table uses a fixed 110 px name column, four equally sized response columns and no-wrap row names. At narrow widths the existing stacked cards remain, with full names and no page-level horizontal overflow.
 
 Follow-up validation: production build, all 114 unit tests, 11 browser scenarios (including equal-column geometry and no-wrap names at 320/390/820/1440 px) and the existing SQL-backed two-context offline/sync scenario passed. No source audio, answer IDs or auth/sync code changed.
+
+### Listening moved to Homework 5 (2026-12-13)
+
+The initial eleven-block version documented above has been updated: listening is now Task 1 of `#/homework/5`, with the original field addresses and MP3. The lesson contains ten blocks; Missing Information is 9 and Family Interview is 10. Transferred fields remain stored but are counted only in Homework 5. See `docs/HOMEWORK5.md` for the current transfer architecture and validation.

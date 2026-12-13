@@ -1,5 +1,5 @@
 export const blocks = [
- ['warmup','Whose bag is it?'],['vocabulary','Family and People'],['plurals','Irregular Plurals'],['possessive','Possessive ’s'],['detective','The Mystery Family Album'],['pronunciation','Syllables and Word Stress'],['adjectives','Possessive Adjectives'],['challenge','Grammar Challenge'],['listening','An International Family'],['missing','Missing Information'],['interview','Family Interview'],
+ ['warmup','Whose bag is it?'],['vocabulary','Family and People'],['plurals','Irregular Plurals'],['possessive','Possessive ’s'],['detective','The Mystery Family Album'],['pronunciation','Syllables and Word Stress'],['adjectives','Possessive Adjectives'],['challenge','Grammar Challenge'],['missing','Missing Information'],['interview','Family Interview'],
 ] as const;
 export type BlockId=typeof blocks[number][0];
 // Content-word substitutions are documented in docs/LESSON_2B.md. No new warm-up vocabulary.

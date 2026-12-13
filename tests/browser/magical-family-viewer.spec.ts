@@ -31,3 +31,15 @@ test('two-finger pinch and pan on a touch screen',async({browser})=>{
  await expect.poll(async()=>Number(await stage.getAttribute('data-pan-x'))).toBeGreaterThan(0);
  await context.close();
 });
+test('Task 5 is last in the actual homework and keeps original PNG',async({page,request})=>{
+ await page.goto('/#/homework/5');
+ const task=page.locator('#f2-hw5-task-5');
+ await expect(page.locator('.f2-main>section').last()).toHaveAttribute('id','f2-hw5-task-5');
+ await expect(task.locator('input,textarea,select')).toHaveCount(0);
+ const img=task.locator('button>img');await img.scrollIntoViewIfNeeded();
+ await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBe(1536);
+ expect(await img.evaluate((el:HTMLImageElement)=>el.naturalHeight)).toBe(1024);
+ const response=await request.get('/art/homework-lesson-5/magical-family.png');
+ const {createHash}=await import('node:crypto');expect(createHash('sha256').update(await response.body()).digest('hex')).toBe('00e1a67425324f8a59b0eab34c728a99546229a221422346c11a35b3640e9d5e');
+ await task.getByRole('button',{name:'Увеличить картинку My Magical Family'}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Закрыть изображение'}).click();
+});

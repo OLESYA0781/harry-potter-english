@@ -8,10 +8,10 @@ import {answerIds,competitionKey,competitionSummary,writeCompetition} from './mo
 import {choosePresent,giftKey} from '../newYear/model';
 import {dictionary,findWords} from '../../vocabulary/model';
 import {lesson6Terms} from '../../vocabulary/lesson6';
-import {guestFacts,gapAnswers,notesAnswers} from './TeacherContent';
+import {somethingWrongNotes,gapAnswers,notesAnswers} from './TeacherContent';
 describe('Lesson 6 competition',()=>{
  it('has exactly nine blocks and all approved exercise counts',()=>{
-  expect(blocks).toHaveLength(9);expect(answerIds).toHaveLength(65);expect(new Set(answerIds).size).toBe(65);expect(grammarGaps).toHaveLength(6);expect(presenterNotes).toHaveLength(12);expect(keyPhrases).toHaveLength(10);expect(guestFacts).toHaveLength(6);expect(gapAnswers).toHaveLength(6);expect(notesAnswers).toHaveLength(12);
+  expect(blocks).toHaveLength(9);expect(answerIds).toHaveLength(65);expect(new Set(answerIds).size).toBe(65);expect(grammarGaps).toHaveLength(6);expect(presenterNotes).toHaveLength(12);expect(keyPhrases).toHaveLength(10);expect(somethingWrongNotes).toHaveLength(13);expect(gapAnswers).toHaveLength(6);expect(notesAnswers).toHaveLength(12);
  });
  it('preserves old gifts and unrelated fields while changing one scalar',()=>{
   const old=choosePresent({...initial,answers:{oldDraft:'keep'}},'emma-mother',7);

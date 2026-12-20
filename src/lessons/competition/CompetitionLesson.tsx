@@ -3,14 +3,14 @@ import type {LessonProps} from '../types';
 import Warmup from '../newYear/NewYearLesson';
 import {blocks} from './data';
 import type {BlockId} from './data';
-import {Cakes,Glossary,Grammar,Listening,Party,People,Reading,Video,Vocabulary} from './Activities';
+import {Cakes,Glossary,Grammar,Listening,SomethingWrong,People,Reading,Video,Vocabulary} from './Activities';
 import {CompetitionContext} from './Controls';
 import {competitionKey,competitionSummary,writeCompetition} from './model';
 import '../family/family.css';
 import '../newYear/newYear.css';
 import './competition.css';
 const TeacherContent=lazy(()=>import('./TeacherContent'));
-const activities={vocabulary:Vocabulary,reading:Reading,cakes:Cakes,video:Video,grammar:Grammar,people:People,listening:Listening,party:Party};
+const activities={vocabulary:Vocabulary,reading:Reading,cakes:Cakes,video:Video,grammar:Grammar,people:People,listening:Listening,party:SomethingWrong};
 export default function CompetitionLesson(props:LessonProps){
  const {state,setState,canTeach=false}=props,[active,setActive]=useState<BlockId>('warmup'),[requested,setRequested]=useState(false),teacher=canTeach&&requested;
  const index=blocks.findIndex(([id])=>id===active),summary=competitionSummary(state);

@@ -12,7 +12,7 @@ Expanded the existing Lesson 6 in place, retaining storage ID `lesson-6` and eve
 6. Ten question words; coloured to-be/Present-Simple patterns and five comparisons; original page 25 Exercise 3A (six gaps); 12 Presenter's Notes full-question fields; original page 99 Exercise 1 (ten questions/answers, first is the printed completed example and nine are editable).
 7. Three oral speaking cards with categories and a present question.
 8. Audio 2.09 metadata; three matches, ten tickable Key Phrases; oral recall cards and a button temporarily hiding Parts A/B without losing answers.
-9. Large party scene and six matching portraits. Student cards show only numbers/images; full guest facts are teacher-only. Interview categories, guessing task and oral retelling.
+9. Something Is Wrong!: the original user-supplied static cake-competition illustration and the approved oral instruction. The former Meet the Guests activities are completely retired. Teacher-only notes list all 13 approved oddities and English examples, accepting other observations.
 
 A separate collapsible glossary contains all 23 approved English/Russian/example entries in two categories. My Vocabulary → Lesson 6 shows the same approved order. Earlier records (e.g. friendly/married) are reused with unchanged IDs and earlier lesson views; no duplicates differing only by a/an.
 
@@ -55,3 +55,11 @@ Desktop side menu and mobile block selector navigate exactly nine blocks. The gl
 133 unit tests passed before the source PDF arrived; the changed source/grammar/dictionary tests were rerun afterward (11 passed). Phone/tablet/desktop scenarios passed for all nine blocks, saving/reload, teacher hiding, artwork zoom, no media/automatic grades, glossary and no page overflow. Pinch/pan passed on a touch-enabled mobile context. SQL-backed two-browser synchronization passed, retaining old gift revisions and other homework. Final browser/source, project-path build and deployment results are reported with the PR.
 
 After the uploaded source was integrated, the SQL offline test was repeated including Grammar Bank question 2; it passed and retained every pre-existing gift revision. Final production-path browser checks passed for the source reading, ten Grammar Bank questions, teacher video keys, artwork paths and Lesson 6 vocabulary. The touch viewer close control explicitly handles touch release as well as keyboard/mouse click so it remains responsive immediately after pinch/pan.
+
+## Block 9 replacement — Something Is Wrong!
+
+`lesson-6-crazy-new-year.png` (1672 × 941) was copied byte for byte to `public/art/lesson-6/crazy-new-year.png`; SHA256 `8d566cce3b82280126b1f5509055eccb782e0c09091a59d3681539aff5efead5`. No generation, crop or re-encoding. Full-width display uses the whole image and the existing full-screen viewer with zoom/pan, touch pinch and close. No exercise hotspots, annotations, hints, counters, timers, written fields or grading. The 13 bilingual teacher examples are lazy teacher-only content below the image. Existing internal block ID `party` is retained for navigation compatibility; it displays only Something Is Wrong! now.
+
+Blocks 1–8, vocabulary, answer model, authorization, synchronization and previous lessons/homeworks are unchanged. Former guest facts/cards are removed from lesson code. The retired party illustration file is unused and was not deleted. New checks cover 390/820/1440px, original aspect ratio and PNG hash, viewer zoom/pan/close and touch pinch, hidden teacher notes and unchanged saved answers.
+
+Block 9 replacement validation: production build passed; 11 selection/lesson-model unit tests passed; four browser scenarios passed (390/820/1440px plus touch pinch/close). Browser checks confirm the exact original PNG SHA256 and aspect ratio, full-width display, zoom/pan, 13 teacher-only notes, no oral-answer fields and unchanged stored grammar/gift/homework answers.

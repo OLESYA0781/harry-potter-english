@@ -1,4 +1,4 @@
-export const blocks=[['warmup',"Warm-up — The Perfect New Year's Present"],['vocabulary','Vocabulary — Competition'],['reading','Reading — BBC Best Home Cook'],['cakes',"Speaking — The Best New Year's Cake"],['video','BBC Video — Best Home Cook'],['grammar','Grammar — Wh-questions'],['people','Speaking — Three People'],['listening','Listening — Three People'],['party',"New Year's Party — Meet the Guests"]] as const;
+export const blocks=[['warmup',"Warm-up — The Perfect New Year's Present"],['vocabulary','Vocabulary — Competition'],['reading','Reading — BBC Best Home Cook'],['cakes',"Speaking — The Best New Year's Cake"],['video','BBC Video — Best Home Cook'],['grammar','Grammar — Wh-questions'],['people','Speaking — Three People'],['listening','Listening — Three People'],['party','Something Is Wrong!']] as const;
 export type BlockId=typeof blocks[number][0];
 export const newWords=[['a baker','пекарь'],['a birthday cake','торт на день рождения'],['a competition','конкурс'],['a judge','судья'],['a presenter','ведущий'],['a manager','менеджер'],['a winner','победитель'],['a prize','приз']] as const;
 // Stable, nonidentity permutations of picture positions and word-bank order.
@@ -19,7 +19,6 @@ export const peopleCategories=['Name','Age','Country','City','Job','Family','Fav
 export const listeningNames=['Judi','Dennis','Kenji'] as const;
 export const listeningOptions=['someone from work','a friend','a brother or sister'] as const;
 export const keyPhrases=["Who's Judi?","Where's she from?",'She has a good job in a shop.',"He's a good friend.",'How old is he?','Is he married?','He has a wife and two sons.','Kenji is someone from work.',"What's his job?","He's really nice."] as const;
-export const guestCategories=['Family','Age','Country / City','Job','Transport','Favourite things','Daily routine','Hobbies'] as const;
 // Verbatim source: Speakout_A1_Unit_2D_Lesson_6.pdf, printed page 24.
 export const bbcReading="Best Home Cook is a competition to find the best home baker. The people in the competition aren’t bakers – they have other jobs. Today is week four, and seven bakers are in the competition. The task is to make a children’s birthday cake. Who are the three winners this week?";
 export const bankWords=['How’s','How are','What’s','What are','When','When’s','Who’s','Who are','Where’s','Where are'] as const;

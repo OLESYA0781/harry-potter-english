@@ -1243,3 +1243,33 @@ test('Homework 5 Tasks 2–4 sync independently while every original listening r
   expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
  }finally{await context.setOffline(false);await second.close();}
 });
+
+test('Lesson 6 gift choices use individual revisions and survive offline reload across two browsers',async({page,context,browser})=>{
+ test.setTimeout(120000);
+ const open=async(device:Page,who:string)=>{const card=device.getByRole('article',{name:who,exact:true});const button=card.getByRole('button',{name:'Показать описание',exact:true});if(await button.isVisible())await button.click();};
+ const location='/#/lessons/lesson-6',own='answers:@vika/lesson/lesson-6/~sync/answers/new-year/v1/gift/';
+ await rpc({}, {id:'new-year-old-progress',fields:{'answers:@vika/lesson/lesson-2b':{version:1,data:{...initial,answers:{'family-2b/v1/plural/write/1':'Keep Lesson 5','family-2b/v1/listening/first/1':'Keep Homework 5'}}},'answers:oldHomework':'Keep old work'}});
+ const before=(await serverRpc({},null,user,user)).fields;
+ await route(context);await login(page,location,'ddarya.rr@gmail.com');await sync(page);
+ await expect(page.getByRole('button',{name:'Teacher mode',exact:true})).toHaveCount(0);
+ const second=await browser.newContext();await route(second);
+ try{
+  const other=await second.newPage();await login(other,location,'ddarya.rr@gmail.com');
+  const status=page.locator('.cloud-entry-copy [role=status]');let release!:()=>void;mutationGate=new Promise(resolve=>{release=resolve;});
+  try{await open(page,"Emma's mother");await page.getByLabel("Present for Emma's mother",{exact:true}).selectOption('7');await expect.poll(()=>mutationGate===undefined).toBe(true);await expect(status).toHaveText('Saving...');}finally{release();}
+  await expect(status).toHaveText('Saved',{timeout:15000});await sync(page);await sync(other);await expect(other.getByRole('article',{name:"Emma's mother",exact:true}).locator('.ny-selection')).toContainText('Present 7');
+  const motherRevision=(await serverRpc({},null,user,user)).fields[own+'emma-mother'].revision;
+  await context.setOffline(true);await open(page,"Jack's father");await page.getByLabel("Present for Jack's father",{exact:true}).selectOption('6');await expect(status).toHaveText('Offline');
+  const pending=await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!).pending));expect(pending).toEqual([own+'jack-father']);
+  await open(other,"Emma's cousin");await other.getByLabel("Present for Emma's cousin",{exact:true}).selectOption('3');await sync(other);
+  await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
+  for(const device of [page,other]){await open(device,"Jack's father");await expect(device.getByLabel("Present for Jack's father",{exact:true})).toHaveValue('6');await open(device,"Emma's cousin");await expect(device.getByLabel("Present for Emma's cousin",{exact:true})).toHaveValue('3');}
+  await page.getByRole('button',{name:"Отменить подарок для Emma's mother",exact:true}).click();await sync(page);await sync(other);await other.reload();await sync(other);await expect(other.locator('.ny-description')).toHaveCount(0);await open(other,"Emma's mother");await expect(other.getByLabel("Present for Emma's mother",{exact:true})).toHaveValue('');
+  const after=(await serverRpc({},null,user,user)).fields;
+  for(const [id,value] of Object.entries(before))expect(after[id]).toEqual(value);
+  expect(after[own+'emma-mother'].value).toBe('');expect(after[own+'emma-mother'].revision).toBeGreaterThan(motherRevision);
+  expect(after[own+'jack-father'].value).toBe(6);expect(after[own+'emma-cousin'].value).toBe(3);
+  expect(Object.keys(after).some(key=>key.includes('/ui/'))).toBe(false);
+  expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
+ }finally{await context.setOffline(false);await second.close();}
+});

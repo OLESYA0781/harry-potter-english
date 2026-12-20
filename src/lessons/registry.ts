@@ -1,3 +1,5 @@
+import NewYearLesson from './newYear/NewYearLesson';
+import {newYearSummary} from './newYear/model';
 import Lesson2B from './family/Lesson2B';
 import { familySummary } from './family/model';
 import LessonFour from './countries/LessonFour';
@@ -75,6 +77,9 @@ export const lostBagLesson: LessonDefinition = {
 export const familyLesson: LessonDefinition = {
  id:'lesson-2b',title:'Lesson 5 — Family and Friends',subtitle:'Семья и друзья',addedAt:'2026-12-12T00:00:00Z',description:'',initialState:structuredClone(initial),Component:Lesson2B,summarize:familySummary,
 };
+export const newYearLesson: LessonDefinition = {
+ id:'lesson-6',title:'Lesson 6 — The Perfect New Year’s Present',subtitle:'Новогодняя разминка',addedAt:'2026-12-13T00:00:00Z',description:'',initialState:structuredClone(initial),Component:NewYearLesson,summarize:newYearSummary,
+};
 // Explicit display order shared by the main menu and lesson picker.
 // Keep Trial Lesson last; publication dates do not determine the teaching order.
-export const lessons: LessonDefinition[] = [familyLesson, lostBagLesson, villageLesson, mysteryLesson, presentSimpleLesson, toBeLesson, trialLesson];
+export const lessons: LessonDefinition[] = [newYearLesson, familyLesson, lostBagLesson, villageLesson, mysteryLesson, presentSimpleLesson, toBeLesson, trialLesson];

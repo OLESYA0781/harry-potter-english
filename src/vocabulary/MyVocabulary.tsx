@@ -11,7 +11,7 @@ export default function MyVocabulary({lessonScope}:{lessonScope?:Lesson}) {
   const searchAcrossLessons=!lessonScope&&!!query.trim();
   const words = findWords(query, 'all', searchAcrossLessons?'all':lesson);
   const lessonWords = findWords('', 'all', lesson);
-  const showExamples=lesson==='lesson-2b'&&!searchAcrossLessons;
+  const showExamples=(lesson==='lesson-2b'||lesson==='lesson-6')&&!searchAcrossLessons;
   const total = searchAcrossLessons?words.length:lessonWords.length;
   const visibleGroups=lesson==='lesson-3'&&!searchAcrossLessons?lesson3Groups:groups;
 

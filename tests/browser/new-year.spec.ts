@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {relatives,presents} from '../../src/lessons/newYear/data';
 for(const width of [320,820,1440])test(`New Year warm-up, reveals and choices at ${width}px`,async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width,height:1000});await page.goto('/#/lessons/lesson-6');
- await expect(page.getByRole('heading',{name:'The Perfect New Year’s Present',exact:true})).toBeVisible();
+ await expect(page.locator('.comp-heading h2')).toBeVisible();
  await expect(page.locator('.ny-gift')).toHaveCount(12);await expect(page.locator('.ny-gift h3')).toHaveText(presents.map(p=>p.label));await expect(page.locator('.ny-relative')).toHaveCount(8);
  await expect(page.locator('.ny-description')).toHaveCount(0);await expect(page.locator('.ny-relatives select')).toHaveCount(0);await expect(page.locator('#ny-extra-questions')).toHaveCount(0);
  const cards=page.locator('.ny-relative');
@@ -26,6 +26,6 @@ for(const width of [320,820,1440])test(`New Year warm-up, reveals and choices at
 test('new lesson appears first in main menu',async({page})=>{
  await page.goto('/#/');await expect(page.locator('.lesson-card h3').first()).toContainText('Lesson 6');
  await expect(page.locator('#dashboard-lesson option').first()).toHaveAttribute('value','lesson-6');
- await page.goto('/#/lessons/lesson-6');await expect(page.locator('.ny-sidebar h1')).toContainText('Lesson 6');
- await page.getByRole('link',{name:'My Vocabulary',exact:true}).click();await expect(page).toHaveURL(/#\/vocabulary$/);await expect(page.locator('.my-vocabulary')).toBeVisible();
+ await page.goto('/#/lessons/lesson-6');await expect(page.locator('.comp-sidebar h1')).toContainText('Lesson 6');
+ await page.getByRole('link',{name:'My Vocabulary',exact:true}).click();await expect(page).toHaveURL(/#\/vocabulary\/lesson-6$/);await expect(page.locator('.my-vocabulary')).toBeVisible();
 });

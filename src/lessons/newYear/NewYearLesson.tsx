@@ -1,19 +1,14 @@
-import {lazy,Suspense,useState} from 'react';
+import {useState} from 'react';
 import {Gift,Snowflake,Sparkles} from 'lucide-react';
 import type {LessonProps} from '../types';
 import {Section} from '../family/Controls';
 import {parts,presents,questions,relatives} from './data';
-import {chosenPresent,choosePresent,newYearSummary} from './model';
+import {chosenPresent,choosePresent} from './model';
 import {PresentArt,RelativeArt} from './Art';
-import '../family/family.css';
-import './newYear.css';
-const TeacherNotes=lazy(()=>import('./TeacherNotes'));
-export default function NewYearLesson({state,setState,canTeach=false}:LessonProps){
- const [revealed,setRevealed]=useState<string|null>(null),[extraQuestions,setExtraQuestions]=useState(false),[requested,setRequested]=useState(false);
- const teacher=canTeach&&requested,summary=newYearSummary(state);
+export default function Warmup({state,setState}:LessonProps){
+ const [revealed,setRevealed]=useState<string|null>(null),[extraQuestions,setExtraQuestions]=useState(false);
  const scrollTo=(id:string)=>document.getElementById(`f2-ny-${id}`)?.scrollIntoView({block:'start',behavior:'smooth'});
- return <div className="f2-course ny-course"><aside className="f2-sidebar ny-sidebar"><a href="#/" className="f2-back">← Main Menu</a><p className="f2-eyebrow">A new chapter</p><h1>Lesson 6 <span>The Perfect New Year’s Present</span></h1><p className="f2-source">Warm-up · Speaking & listening</p><p className="f2-progress">{summary.detail}</p><progress value={summary.percent} max={100} aria-label="Lesson 6 selected presents"/><nav aria-label="Lesson 6 parts">{parts.map(([id,title])=><button type="button" key={id} onClick={()=>scrollTo(id)}>{title}</button>)}</nav></aside>
- <main className="f2-main"><header className="f2-heading ny-heading"><div><p>Lesson 6 · Block 1 · Warm-up</p><h2>The Perfect New Year’s Present</h2></div>{canTeach&&<button type="button" className="teacher-toggle" aria-pressed={teacher} onClick={()=>setRequested(value=>!value)}>{teacher?'Exit teacher mode':'Teacher mode'}</button>}</header>
+ return <>
  <div className="ny-welcome"><span className="ny-welcome-icons" aria-hidden="true"><Snowflake/><Gift/><Sparkles/></span><p>Помоги Эмме и Джеку выбрать новогодние подарки для родственников.</p><span className="ny-oral">Все задания выполняются устно</span></div>
  <details className="f2-mobile-topics ny-mobile-parts"><summary>Части разминки</summary>{parts.map(([id,title])=><a href={`#f2-ny-${id}`} key={id} onClick={event=>{event.preventDefault();scrollTo(id);}}>{title}</a>)}</details>
  <Section id="ny-shop" title="Part 1. New Year's Shop"><div className="ny-shop"><span aria-hidden="true" className="ny-shop-trim"/><div className="ny-gifts">{presents.map(present=>{
@@ -30,6 +25,5 @@ export default function NewYearLesson({state,setState,canTeach=false}:LessonProp
  <Section id="ny-explain" title="Part 3. Explain your choice"><p className="ny-instruction">Объясни свой выбор минимум двумя предложениями. Используй притяжательные конструкции и информацию о персонаже.</p><blockquote className="ny-example" lang="en">Present number 7 is for Emma's mother. Her favourite colour is green, and she likes coffee.</blockquote><p className="ny-instruction">Дополнительно объясни, почему другой подарок не подходит персонажу.</p><blockquote className="ny-example" lang="en">The small white headphones aren't for Jack's brother. He doesn't like small headphones.</blockquote></Section>
  <Section id="ny-questions" title="Part 4. Answer the questions"><button type="button" className="ny-questions-toggle" aria-expanded={extraQuestions} aria-controls="ny-extra-questions" onClick={()=>setExtraQuestions(value=>!value)}>{extraQuestions?'Скрыть дополнительные вопросы':'Дополнительные вопросы'}</button>{extraQuestions&&<ol id="ny-extra-questions" className="ny-questions">{questions.map(question=><li key={question}>{question}</li>)}</ol>}</Section>
  <Section id="ny-my-present" title="Part 5. A present for me"><p className="ny-instruction">Выбери один из оставшихся подарков для себя и объясни свой выбор. Затем задай преподавателю три вопроса на английском языке, чтобы подобрать новогодний подарок и для него.</p><button type="button" onClick={()=>scrollTo('shop')}>Вернуться к витрине ↑</button></Section>
- {teacher&&<Suspense fallback={<p>Loading teacher notes…</p>}><TeacherNotes/></Suspense>}
- </main></div>;
+ </>;
 }

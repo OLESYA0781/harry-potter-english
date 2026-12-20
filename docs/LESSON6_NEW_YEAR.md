@@ -1,3 +1,5 @@
+> This initial warm-up report is superseded by [the complete Lesson 6 report](LESSON6_COMPETITION.md). The existing Lesson 6 and saved gift IDs are retained.
+
 # Lesson 6 — The Perfect New Year’s Present
 
 The new lesson appears first in the existing lesson menu. Its only block is the oral warm-up; no homework or later lesson material is created.

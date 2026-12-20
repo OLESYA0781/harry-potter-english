@@ -1273,3 +1273,30 @@ test('Lesson 6 gift choices use individual revisions and survive offline reload 
   expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
  }finally{await context.setOffline(false);await second.close();}
 });
+
+test('expanded Lesson 6 competition merges independent answers offline and keeps existing gifts',async({page,context,browser})=>{
+ test.setTimeout(120000);
+ const location='/#/lessons/lesson-6',source='answers:@vika/lesson/lesson-6',base=source+'/~sync/answers/competition-6/v1/';
+ await rpc({}, {id:'competition-old-gifts',fields:{[source]:{version:1,data:{...initial,answers:{'new-year/v1/gift/emma-mother':7,'new-year/v1/gift/jack-father':6}}},'answers:oldHomework':'Keep old work'}});
+ const before=(await serverRpc({},null,user,user)).fields;
+ const block=async(device:Page,id:string)=>device.locator(`[aria-label="Lesson 6 blocks"] [data-block="${id}"]`).click();
+ await route(context);await login(page,location,'ddarya.rr@gmail.com');await sync(page);await expect(page.getByRole('button',{name:'Teacher mode',exact:true})).toHaveCount(0);
+ const second=await browser.newContext();await route(second);
+ try{
+  const other=await second.newPage();await login(other,location,'ddarya.rr@gmail.com');await block(page,'grammar');await block(other,'video');
+  await context.setOffline(true);await page.locator('#f2-comp-grammar-d textarea').first().fill("Where does Emma's aunt work?");await page.getByLabel('Grammar Bank — question 2',{exact:true}).fill('Where’s');
+  await expect(page.locator('.cloud-entry-copy [role=status]')).toHaveText('Offline');
+  const pending=await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!).pending));expect(pending.sort()).toEqual([base+'grammar/notes/1',base+'grammar/bank/2'].sort());
+  await other.getByLabel('Winner 1',{exact:true}).fill('My winner');await sync(other);
+  await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
+  for(const device of [page,other]){
+   await block(device,'warmup');await expect(device.getByRole('article',{name:"Emma's mother",exact:true}).locator('.ny-selection')).toContainText('Present 7');await expect(device.locator('.ny-description')).toHaveCount(0);
+   await block(device,'grammar');await expect(device.locator('#f2-comp-grammar-d textarea').first()).toHaveValue("Where does Emma's aunt work?");await expect(device.getByLabel('Grammar Bank — question 2',{exact:true})).toHaveValue('Where’s');await block(device,'video');await expect(device.getByLabel('Winner 1',{exact:true})).toHaveValue('My winner');
+  }
+  await block(page,'listening');await page.getByLabel("Who's Judi?",{exact:true}).check();await sync(page);await sync(other);await block(other,'listening');await expect(other.getByLabel("Who's Judi?",{exact:true})).toBeChecked();
+  await page.getByLabel("Who's Judi?",{exact:true}).uncheck();await sync(page);await sync(other);await expect(other.getByLabel("Who's Judi?",{exact:true})).not.toBeChecked();
+  const after=(await serverRpc({},null,user,user)).fields;for(const [id,value] of Object.entries(before))expect(after[id]).toEqual(value);
+  for(const id of ['grammar/notes/1','grammar/bank/2','video/winner/1','listening/tick/1'])expect(after[base+id].revision).toBeGreaterThan(0);
+  expect(after[base+'listening/tick/1'].value).toBe(false);expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
+ }finally{await context.setOffline(false);await second.close();}
+});

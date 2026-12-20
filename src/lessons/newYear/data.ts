@@ -19,7 +19,7 @@ export const relatives=[
  {id:'jack-brother',label:"Jack's brother",text:"He is a student. He likes music and computer games. His favourite colour is black. He doesn't like small headphones."},
  {id:'emma-aunt',label:"Emma's aunt",text:"She is a teacher. She usually goes to work by bus. Her handbag is very old. She likes brown bags, but she doesn't like big bags."},
  {id:'jack-sister',label:"Jack's sister",text:'She is nine years old. Her favourite colour is purple. She has a new pencil case, but her schoolbag is old and small.'},
- {id:'emma-grandfather',label:"Emma's grandfather",text:'He is sixty-five years old. He lives in a small town. He likes London and old books. His favourite city is London.'},
+ {id:'emma-grandfather',label:"Emma's grandfather",text:'He is sixty-five years old. He lives in a small town. He likes history and old books. His favourite city is London.'},
  {id:'jack-uncle',label:"Jack's uncle",text:'He is a digital designer. He works at home. His computer is very old. He likes new black laptops.'},
 ] as const;
 export type RelativeId=typeof relatives[number]['id'];

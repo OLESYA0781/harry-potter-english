@@ -57,3 +57,7 @@ All three original players were tested for actual playback, pause, seek to ten s
 - All three original recordings actually played and sought successfully.
 - SQL-backed two-browser test passed: old answers are visible in Homework 6; offline new fields and an old Grammar Bank field merge with online changes to both original listening stores. Corrections survive True/False changes. All untouched pre-existing field revisions remain identical, including gifts and other homework. Only the original student row is used; no duplicate source copies appear.
 - Production build with the GitHub Pages project path passed. The production preview test passed: original audio URLs resolve under the project prefix and all three served MP3 files are byte-identical to their source files; canonical answers survive reload.
+
+## Notebook and numbering update
+
+Task 5 is now completed in the notebook: its twelve sentences and teacher keys are unchanged, and input fields are removed. Existing stored `mistakes/*` answers remain readable and are not deleted; these fields no longer count toward online completion. Baxter Part A explicitly displays decimal question numbers, as does Task 5. The mobile browser workflow verifies visible list numbering and no Task 5 inputs.

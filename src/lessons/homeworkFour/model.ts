@@ -7,6 +7,7 @@ import { messages } from './data';
 export const prefix='@vika/lesson/lesson-4-homework/v1/';
 export const movedFields=[...gapIds('p19/5d',readingAdjectives),...gapIds('p96/3',bank96conversation)];
 export const ownFields=['wb8/3a/photo',...['name','nationality','address','phone'].map(id=>'wb8/3b/'+id),...Array.from({length:6},(_,i)=>'wb8/3c/'+(i+1)),...Array.from({length:6},(_,i)=>'wb5/8a/'+(i+1)),...messages.map((_,i)=>'wb5/8b/'+(i+1))];
+export const listeningFields=ownFields.filter(id=>id.startsWith('wb8/'));
 export function readAnswer(root:LessonState,id:string):unknown {
  return movedFields.includes(id)?readLesson(root,lostBagLesson).answers[lessonKey(id)]:root.answers[prefix+id];
 }
@@ -19,7 +20,7 @@ export function writeAnswers(root:LessonState,patch:Record<string,string|number|
  return next;
 }
 export function homeworkFourSummary(root:LessonState){
- const fields=[...movedFields,...ownFields];
+ const fields=[...movedFields,...ownFields.filter(id=>!listeningFields.includes(id))];
  const done=fields.filter(id=>typeof readAnswer(root,id)==='string'&&String(readAnswer(root,id)).trim()).length;
  const total=fields.length;
  return {done,total,percent:Math.round(done/total*100)};

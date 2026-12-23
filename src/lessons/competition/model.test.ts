@@ -10,8 +10,8 @@ import {dictionary,findWords} from '../../vocabulary/model';
 import {lesson6Terms} from '../../vocabulary/lesson6';
 import {somethingWrongNotes,gapAnswers,notesAnswers} from './TeacherContent';
 describe('Lesson 6 competition',()=>{
- it('has exactly nine blocks and all approved exercise counts',()=>{
-  expect(blocks).toHaveLength(9);expect(answerIds).toHaveLength(65);expect(new Set(answerIds).size).toBe(65);expect(grammarGaps).toHaveLength(6);expect(presenterNotes).toHaveLength(12);expect(keyPhrases).toHaveLength(10);expect(somethingWrongNotes).toHaveLength(13);expect(gapAnswers).toHaveLength(6);expect(notesAnswers).toHaveLength(12);
+ it('has exactly eight remaining blocks and all approved exercise counts',()=>{
+  expect(blocks).toHaveLength(8);expect(answerIds).toHaveLength(65);expect(new Set(answerIds).size).toBe(65);expect(grammarGaps).toHaveLength(6);expect(presenterNotes).toHaveLength(12);expect(keyPhrases).toHaveLength(10);expect(somethingWrongNotes).toHaveLength(13);expect(gapAnswers).toHaveLength(6);expect(notesAnswers).toHaveLength(12);
  });
  it('preserves old gifts and unrelated fields while changing one scalar',()=>{
   const old=choosePresent({...initial,answers:{oldDraft:'keep'}},'emma-mother',7);
@@ -27,7 +27,7 @@ describe('Lesson 6 competition',()=>{
  });
  it('counts completed answers without judging correctness and treats tick phrases as one activity',()=>{
   let state=initial;for(const id of answerIds)state=writeCompetition(state,id,id.startsWith('listening/tick/')?false:'Unusual answer');
-  expect(competitionSummary(state).detail).toBe('56 / 64 saved responses and activities');
+  expect(competitionSummary(state).detail).toBe('32 / 40 saved responses and activities');
   expect(competitionSummary(state).status).toBe('in-progress');expect(competitionSummary(initial).percent).toBe(0);
  });
  it('shows all 23 approved terms in order and reuses earlier records without article duplicates',()=>{

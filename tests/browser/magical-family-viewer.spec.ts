@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 for(const width of [320,820,1440])test(`speaking viewer at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});await page.goto('/tests/fixtures/magical-family.html');
- await expect(page.getByRole('heading',{name:'Task 5. My Magical Family — Speaking Challenge'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Task 4. My Magical Family — Speaking Challenge'})).toBeVisible();
  await expect(page.locator('input,textarea,select')).toHaveCount(0);
  const trigger=page.getByRole('button',{name:'Увеличить картинку My Magical Family'});
  await expect(trigger.locator('img')).toHaveJSProperty('complete',true);await trigger.click();

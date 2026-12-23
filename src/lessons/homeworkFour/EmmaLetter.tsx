@@ -5,7 +5,7 @@ import './emmaLetter.css';
 
 export default function EmmaLetter(){
  return <section id="hw4-part-5" className="hw4-part hw4-emma-task" aria-labelledby="hw4-emma-title">
-  <h2 id="hw4-emma-title">Part 5. You've Got a Letter!</h2>
+  <h2 id="hw4-emma-title">Part 4. You've Got a Letter!</h2>
   <div className="hw4-emma-delivery">
    <div className="hw4-emma-address"><span>To Vika</span><strong>From Emma</strong></div>
    <img src={assetUrl('/art/homework-lesson-4/emma-owl.webp')} alt="A friendly owl delivering a parchment envelope with a red wax seal" width="1536" height="1024" loading="lazy"/>

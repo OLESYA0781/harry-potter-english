@@ -1,3 +1,4 @@
+import HomeworkSix from './lessons/homeworkSix/HomeworkSix';
 import HomeworkFive from './lessons/homeworkFive/HomeworkFive';
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, ChevronDown, Home, Sparkles } from 'lucide-react';
@@ -67,6 +68,7 @@ export default function App({ catalog = lessons }: { catalog?: readonly LessonDe
   const homeworkThree = route === 'homework-3';
   const homeworkFour = route === 'homework-4';
   const homeworkFive = route === 'homework-5';
+  const homeworkSix = route === 'homework-6';
   const homeworkTwo = route === 'homework-2';
   const vocabularyOpen = route?.startsWith('vocabulary')||false;
   const vocabularyScope=vocabularyLessons.find(l=>window.location.hash===`#/vocabulary/${l.id}`)?.id;
@@ -86,10 +88,10 @@ export default function App({ catalog = lessons }: { catalog?: readonly LessonDe
     </nav>
     <div className="platform-cloud"><CloudProgress progress={progress} /></div>
     {progress.error && <p role="alert" className="platform-error">{progress.error}</p>}
-    {route && !active && !homeworkZero && !homeworkOne && !homeworkTwo && !homeworkThree && !homeworkFour && !homeworkFive && !vocabularyOpen && <p role="status" className="platform-error">Этот урок пока недоступен. Выбери урок из списка.</p>}
+    {route && !active && !homeworkZero && !homeworkOne && !homeworkTwo && !homeworkThree && !homeworkFour && !homeworkFive && !homeworkSix && !vocabularyOpen && <p role="status" className="platform-error">Этот урок пока недоступен. Выбери урок из списка.</p>}
     {active?.id === 'trial' && <div className="trial-tabs" role="tablist" aria-label="Trial Lesson sections"><button role="tab" aria-selected={trialTab === 'lesson'} onClick={() => setTrialTab('lesson')}>Lesson</button><button role="tab" aria-selected={trialTab === 'homework'} onClick={() => setTrialTab('homework')}>Homework 1</button></div>}
     {active?.id === 'trial' && current?.state && trialTab === 'homework' ? <main className="homework-zero"><section className="panel"><h1>Homework 1</h1></section></main> : active && current?.state && Component ? <TransferredContext.Provider value={active.id==='lesson-2'?{canTeach,state:readLesson(progress.state,presentSimpleLesson),setState:action=>progress.setState(root=>updateLesson(root,presentSimpleLesson,action))}:null}><Component key={active.id} canTeach={canTeach} state={current.state} setState={action => progress.setState(root => updateLesson(root, active, action))} /></TransferredContext.Provider>
       : active && current?.error ? <main><p role="alert">{current.error}</p><a className="btn" href="#/">Main Menu</a></main>
-      : vocabularyOpen ? <MyVocabulary key={vocabularyScope||'all'} lessonScope={vocabularyScope} /> : homeworkFive ? <HomeworkFive canTeach={canTeach} state={progress.state} setState={progress.setState} /> : homeworkFour ? <HomeworkFour canTeach={canTeach} state={progress.state} setState={progress.setState} /> : homeworkThree ? <HomeworkThree canTeach={canTeach} state={progress.state} setState={progress.setState} /> : homeworkTwo ? <HomeworkTwo canTeach={canTeach} /> : homeworkOne ? <HomeworkOne state={progress.state} setState={progress.setState} /> : homeworkZero ? <HomeworkZero learnerId={progress.owner} state={progress.state} setState={progress.setState} /> : <LessonHome items={items} selected={selected} onSelect={setSelected} onOpen={open} />}
+      : vocabularyOpen ? <MyVocabulary key={vocabularyScope||'all'} lessonScope={vocabularyScope} /> : homeworkSix ? <HomeworkSix canTeach={canTeach} state={progress.state} setState={progress.setState} /> : homeworkFive ? <HomeworkFive canTeach={canTeach} state={progress.state} setState={progress.setState} /> : homeworkFour ? <HomeworkFour canTeach={canTeach} state={progress.state} setState={progress.setState} /> : homeworkThree ? <HomeworkThree canTeach={canTeach} state={progress.state} setState={progress.setState} /> : homeworkTwo ? <HomeworkTwo canTeach={canTeach} /> : homeworkOne ? <HomeworkOne state={progress.state} setState={progress.setState} /> : homeworkZero ? <HomeworkZero learnerId={progress.owner} state={progress.state} setState={progress.setState} /> : <LessonHome items={items} selected={selected} onSelect={setSelected} onOpen={open} />}
   </div>;
 }

@@ -1,3 +1,5 @@
+> Reading and grammar Parts D–E have since moved to [Homework 6](HOMEWORK6.md), retaining their canonical answer keys. Lesson 6 now has eight blocks; its remaining grammar parts are A–C.
+
 # Lesson 6 — The Great New Year's Competition
 
 Expanded the existing Lesson 6 in place, retaining storage ID `lesson-6` and every `new-year/v1/gift/*` choice. The lesson remains first in the existing menu. No duplicate Lesson 6, Block 10, homework, authentication changes or database migration.

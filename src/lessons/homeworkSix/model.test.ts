@@ -32,6 +32,6 @@ describe('Homework 6 transfers',()=>{
   const actual=['In the family',baxterIntro,...baxterArticle.flat()].join(' '),normalize=(value:string)=>value.replace(/\s+/g,' ').trim();expect(normalize(actual)).toBe(normalize(article));
  });
  it('counts completed fields without grading and counts corrections only when visible',()=>{
-  expect(homeworkSixSummary(initial)).toEqual({done:0,total:96,percent:0});let root=writeAnswer(initial,'baxter/tf/2','False');expect(homeworkSixSummary(root).total).toBe(97);root=writeAnswer(root,'baxter/correction/2','Any answer');expect(homeworkSixSummary(root).done).toBe(2);root=writeAnswer(root,'baxter/tf/2','True');expect(homeworkSixSummary(root).total).toBe(96);expect(homeworkSixSummary(root).done).toBe(1);
+  expect(homeworkSixSummary(initial)).toEqual({done:0,total:84,percent:0});const oldWritten=writeAnswer(initial,'mistakes/1','Previously saved answer');expect(readAnswer(oldWritten,'mistakes/1')).toBe('Previously saved answer');expect(homeworkSixSummary(oldWritten)).toEqual(homeworkSixSummary(initial));let root=writeAnswer(initial,'baxter/tf/2','False');expect(homeworkSixSummary(root).total).toBe(85);root=writeAnswer(root,'baxter/correction/2','Any answer');expect(homeworkSixSummary(root).done).toBe(2);root=writeAnswer(root,'baxter/tf/2','True');expect(homeworkSixSummary(root).total).toBe(84);expect(homeworkSixSummary(root).done).toBe(1);
  });
 });

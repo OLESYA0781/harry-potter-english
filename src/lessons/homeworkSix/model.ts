@@ -16,7 +16,7 @@ export function writeAnswer(root:LessonState,id:string,value:string|boolean):Les
  return {...root,answers:{...root.answers,[prefix+id]:value}};
 }
 export function homeworkSixSummary(root:LessonState){
- const regular=[...movedCompetitionFields,...ownFields.filter(id=>!id.includes('/correction/'))];
+ const regular=[...movedCompetitionFields,...ownFields.filter(id=>!id.includes('/correction/')&&!id.startsWith('mistakes/'))];
  const conditional=[...Array.from({length:3},(_,i)=>readAnswer(root,`reading/tf/${i+1}`)==='False'?`reading/correction/${i+1}`:null),...Array.from({length:10},(_,i)=>readAnswer(root,`baxter/tf/${i+1}`)==='False'?`baxter/correction/${i+1}`:null)].filter((id):id is string=>!!id);
  const ids=[...regular,...conditional],filled=(value:unknown)=>typeof value==='string'&&value.trim();
  const listening=listeningSummary(root);

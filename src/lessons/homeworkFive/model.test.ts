@@ -27,7 +27,7 @@ describe('Homework 5 transferred listening',()=>{
   for(const id of listeningAnswerIds)if(!id.startsWith('listening/table/'))patch[id]='An ungraded answer.';
   patch['listening/table/reviewed']=true;root=writeAnswers(root,patch);
   expect(listeningSummary(root)).toEqual({done:17,total:17,percent:100});
-  expect(homeworkFiveSummary(root)).toEqual({done:17,total:49,percent:35});
+  expect(homeworkFiveSummary(root)).toEqual({done:0,total:32,percent:0});
   expect(familySummary(readLesson(root,familyLesson))).toMatchObject({percent:0,status:'not-started'});
   expect(readAnswer(root,'listening/table/mia/0')).toBeUndefined();
  });
@@ -55,6 +55,6 @@ describe('Homework 5 Tasks 2–4',()=>{
   expect(chatCompleted(id=>readAnswer(blank,id))).toBe(1);
   const patch:Record<string,string|boolean>={};for(const id of listeningAnswerIds)if(!id.startsWith('listening/table/'))patch[id]='My answer';patch['listening/table/reviewed']=true;
   for(const id of extensionFields)patch[id]='My ungraded answer';const completed=writeAnswers(blank,patch);
-  expect(chatCompleted(id=>readAnswer(completed,id))).toBe(10);expect(homeworkFiveSummary(completed)).toEqual({done:49,total:49,percent:100});
+  expect(chatCompleted(id=>readAnswer(completed,id))).toBe(10);expect(homeworkFiveSummary(completed)).toEqual({done:32,total:32,percent:100});
  });
 });

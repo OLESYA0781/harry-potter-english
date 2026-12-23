@@ -1,4 +1,4 @@
-export const blocks=[['warmup',"Warm-up — The Perfect New Year's Present"],['vocabulary','Vocabulary — Competition'],['reading','Reading — BBC Best Home Cook'],['cakes',"Speaking — The Best New Year's Cake"],['video','BBC Video — Best Home Cook'],['grammar','Grammar — Wh-questions'],['people','Speaking — Three People'],['listening','Listening — Three People'],['party','Something Is Wrong!']] as const;
+export const blocks=[['warmup',"Warm-up — The Perfect New Year's Present"],['vocabulary','Vocabulary — Competition'],['cakes',"Speaking — The Best New Year's Cake"],['video','BBC Video — Best Home Cook'],['grammar','Grammar — Wh-questions'],['people','Speaking — Three People'],['listening','Listening — Three People'],['party','Something Is Wrong!']] as const;
 export type BlockId=typeof blocks[number][0];
 export const newWords=[['a baker','пекарь'],['a birthday cake','торт на день рождения'],['a competition','конкурс'],['a judge','судья'],['a presenter','ведущий'],['a manager','менеджер'],['a winner','победитель'],['a prize','приз']] as const;
 // Stable, nonidentity permutations of picture positions and word-bank order.

@@ -26,16 +26,16 @@ describe('Homework Lesson 4',()=>{
  it('counts only written work, does not prefill progress with the original editable chat',()=>{
   expect(homeworkFourSummary(initial).done).toBe(0);
   const answered=writeAnswers(initial,Object.fromEntries([...movedFields,...ownFields].map(id=>[id,'any ungraded answer'])));
-  expect(homeworkFourSummary(answered)).toMatchObject({done:42,total:42,percent:100});
+  expect(homeworkFourSummary(answered)).toMatchObject({done:31,total:31,percent:100});
   const completed=writeAnswers(answered,{[letterNotebookField]:true});
-  expect(homeworkFourSummary(completed)).toMatchObject({done:42,total:42,percent:100});
-  expect(homeworkFourSummary(writeAnswers(completed,{[letterNotebookField]:false}))).toMatchObject({done:42,total:42,percent:100});
+  expect(homeworkFourSummary(completed)).toMatchObject({done:31,total:31,percent:100});
+  expect(homeworkFourSummary(writeAnswers(completed,{[letterNotebookField]:false}))).toMatchObject({done:31,total:31,percent:100});
  });
  it('preserves historical notebook data when editing current answers without counting it as completion',()=>{
   const before=writeAnswers({...initial,answers:{previousHomework:'keep'}},{'p19/5d/1':'old','wb5/9/chat':'Keep my original chat.',[letterNotebookField]:true});
   const after=writeAnswers(before,{'wb5/8b/1':'My revised message.'});
   expect(readAnswer(after,letterNotebookField)).toBe(true);expect(readAnswer(after,'p19/5d/1')).toBe('old');expect(after.answers.previousHomework).toBe('keep');
-  expect(homeworkFourSummary(before)).toMatchObject({done:1,total:42});expect(homeworkFourSummary(after)).toMatchObject({done:2,total:42});
+  expect(homeworkFourSummary(before)).toMatchObject({done:1,total:31});expect(homeworkFourSummary(after)).toMatchObject({done:2,total:31});
   expect(readAnswer(after,'wb5/9/chat')).toBe('Keep my original chat.');
   const a=splitFields(Object.fromEntries(Object.entries(before.answers).map(([id,value])=>['answers:'+id,value]))),b=splitFields(Object.fromEntries(Object.entries(after.answers).map(([id,value])=>['answers:'+id,value])));
   expect(Object.keys(b).filter(id=>JSON.stringify(a[id])!==JSON.stringify(b[id]))).toEqual(['answers:'+prefix+'wb5/8b/1']);

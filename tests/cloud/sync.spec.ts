@@ -1193,7 +1193,7 @@ test('Lesson 5 keeps old lessons and synchronizes individual fields with offline
 
 test('Homework 5 retains original listening revisions and merges offline answers across two browsers',async({page,context,browser})=>{
  test.setTimeout(120000);
- const location='/#/homework/5',record='answers:@vika/lesson/lesson-2b',base=record+'/~sync/answers/family-2b/v1/';
+ const location='/#/homework/6',record='answers:@vika/lesson/lesson-2b',base=record+'/~sync/answers/family-2b/v1/';
  await rpc({}, {id:'hw5-original-listening',fields:{[record]:{version:1,data:{...initial,answers:{'family-2b/v1/ui/block':'listening','family-2b/v1/listening/first/1':'Original listening answer','family-2b/v1/listening/table/mia/0':'8','family-2b/v1/listening/tf/2':'True','family-2b/v1/plural/write/1':'Keep old grammar'}}},'answers:oldHomework':'Keep old homework'}});
  const before=(await serverRpc({},null,user,user)).fields;
  await route(context);await login(page,location,'ddarya.rr@gmail.com');await sync(page);
@@ -1223,7 +1223,7 @@ test('Homework 5 Tasks 2–4 sync independently while every original listening r
  await rpc({}, {id:'hw5-extensions-source',fields:{[source]:{version:1,data:{...initial,answers:{'family-2b/v1/listening/first/1':'Keep original listening','family-2b/v1/listening/table/mia/0':'8','family-2b/v1/listening/tf/2':'True','family-2b/v1/plural/write/1':'Keep my grammar'}}},'answers:oldHomework':'Keep old work'}});
  const before=(await serverRpc({},null,user,user)).fields;
  await route(context);await login(page,location,'ddarya.rr@gmail.com');await sync(page);
- await expect(page.getByRole('button',{name:'Teacher mode',exact:true})).toHaveCount(0);await expect(page.getByRole('complementary',{name:'Homework 5 Tasks 2–4 teacher notes',exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Teacher mode',exact:true})).toHaveCount(0);await expect(page.getByRole('complementary',{name:'Homework 5 Tasks 1–3 teacher notes',exact:true})).toHaveCount(0);
  const second=await browser.newContext();await route(second);
  try{
   const other=await second.newPage();await login(other,location,'ddarya.rr@gmail.com');
@@ -1235,7 +1235,7 @@ test('Homework 5 Tasks 2–4 sync independently while every original listening r
   await other.getByLabel('Family Riddle 2 — answer',{exact:true}).fill('grandmother');await other.getByLabel('Family Chat — Question 2',{exact:true}).fill('My second question?\nAnother line.');await sync(other);
   await page.reload().catch(()=>{});await context.setOffline(false);await page.goto(location);await sync(page);await sync(other);
   for(const device of [page,other]){
-   await expect(device.getByLabel('Family Blog — gap 1',{exact:true})).toHaveValue('my');await expect(device.getByLabel('Family Riddle 2 — answer',{exact:true})).toHaveValue('grandmother');await expect(device.getByLabel('Family Chat — Question 1',{exact:true})).toHaveValue('My own question?');await expect(device.getByLabel('Family Chat — Question 2',{exact:true})).toHaveValue('My second question?\nAnother line.');await expect(device.getByRole('status',{name:'Questions completed',exact:true})).toHaveText('Questions completed: 2 / 10');await expect(device.locator('[data-answer-id="listening/first/1"]')).toHaveValue('Keep original listening');
+   await expect(device.getByLabel('Family Blog — gap 1',{exact:true})).toHaveValue('my');await expect(device.getByLabel('Family Riddle 2 — answer',{exact:true})).toHaveValue('grandmother');await expect(device.getByLabel('Family Chat — Question 1',{exact:true})).toHaveValue('My own question?');await expect(device.getByLabel('Family Chat — Question 2',{exact:true})).toHaveValue('My second question?\nAnother line.');await expect(device.getByRole('status',{name:'Questions completed',exact:true})).toHaveText('Questions completed: 2 / 10');expect(await device.evaluate(()=>JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!).state.answers['@vika/lesson/lesson-2b'].data.answers['family-2b/v1/listening/first/1'])).toBe('Keep original listening');
   }
   await other.reload();await sync(other);const after=(await serverRpc({},null,user,user)).fields;
   for(const [id,value] of Object.entries(before))expect(after[id]).toEqual(value);
@@ -1298,5 +1298,29 @@ test('expanded Lesson 6 competition merges independent answers offline and keeps
   const after=(await serverRpc({},null,user,user)).fields;for(const [id,value] of Object.entries(before))expect(after[id]).toEqual(value);
   for(const id of ['grammar/notes/1','grammar/bank/2','video/winner/1','listening/tick/1'])expect(after[base+id].revision).toBeGreaterThan(0);
   expect(after[base+'listening/tick/1'].value).toBe(false);expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
+ }finally{await context.setOffline(false);await second.close();}
+});
+
+test('Homework 6 reuses every transferred address and merges offline work without losing source revisions',async({page,context,browser})=>{
+ test.setTimeout(120000);
+ const source6='answers:@vika/lesson/lesson-6',source5='answers:@vika/lesson/lesson-2b',own='answers:@vika/lesson/lesson-6-homework/v1/',four='answers:@vika/lesson/lesson-4-homework/v1/';
+ await rpc({}, {id:'hw6-source-progress',fields:{[source6]:{version:1,data:{...initial,answers:{'competition-6/v1/reading/tf/2':'False','competition-6/v1/grammar/notes/1':'Original full question','competition-6/v1/grammar/bank/2':'Where’s','new-year/v1/gift/emma-mother':7}}},[source5]:{version:1,data:{...initial,answers:{'family-2b/v1/listening/first/1':'Original family answer','family-2b/v1/listening/table/mia/0':'8','family-2b/v1/plural/write/1':'Keep Lesson 5'}}},[four+'wb8/3a/photo']:'B',[four+'wb8/3b/name']:'Original name',[four+'wb5/8a/1']:'Warsaw','answers:@vika/lesson/lesson-5-homework/v1/riddles/1':'uncle','answers:oldHomework':'Keep old work'}});
+ const before=(await serverRpc({},null,user,user)).fields;
+ await route(context);await login(page,'/#/homework/6','ddarya.rr@gmail.com');await sync(page);
+ await expect(page.getByRole('button',{name:'Teacher mode',exact:true})).toHaveCount(0);await expect(page.locator('#hw6-task-2 textarea').first()).toHaveValue('Original full question');await expect(page.getByLabel('Grammar Bank — question 2',{exact:true})).toHaveValue('Where’s');await expect(page.getByLabel('Student Card, Name',{exact:true})).toHaveValue('Original name');await expect(page.locator('#hw6-task-8 [data-answer-id="listening/first/1"]')).toHaveValue('Original family answer');
+ const second=await browser.newContext();await route(second);
+ try{
+  const other=await second.newPage();await login(other,'/#/homework/6','ddarya.rr@gmail.com');
+  await context.setOffline(true);await page.locator('#hw6-task-4 textarea').first().fill('Where does your aunt work?');await page.getByLabel('Grammar Bank — question 2',{exact:true}).fill('Where is');
+  await expect(page.locator('.cloud-entry-copy [role=status]')).toHaveText('Offline');
+  const pending=await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('hogwarts-cloud-v1')!).pending));expect(pending.sort()).toEqual([own+'questions/1',source6+'/~sync/answers/competition-6/v1/grammar/bank/2'].sort());
+  await other.getByLabel('Statement 2 — correct the information',{exact:true}).fill('Seven bakers are in the competition.');await other.locator('#hw6-task-1 select').nth(1).selectOption('True');await other.getByLabel('Student Card, Name',{exact:true}).fill('Revised name');await other.locator('#hw6-task-8 [data-answer-id="listening/first/1"]').fill('Revised family answer');await sync(other);
+  await page.reload().catch(()=>{});await context.setOffline(false);await page.goto('/#/homework/6');await sync(page);await sync(other);
+  for(const device of [page,other]){await expect(device.locator('#hw6-task-4 textarea').first()).toHaveValue('Where does your aunt work?');await expect(device.getByLabel('Grammar Bank — question 2',{exact:true})).toHaveValue('Where is');await expect(device.getByLabel('Student Card, Name',{exact:true})).toHaveValue('Revised name');await expect(device.locator('#hw6-task-8 [data-answer-id="listening/first/1"]')).toHaveValue('Revised family answer');await expect(device.getByLabel('Statement 2 — correct the information',{exact:true})).toHaveCount(0);}
+  await page.locator('#hw6-task-1 select').nth(1).selectOption('False');await sync(page);await sync(other);await expect(other.getByLabel('Statement 2 — correct the information',{exact:true})).toHaveValue('Seven bakers are in the competition.');
+  const after=(await serverRpc({},null,user,user)).fields,changed=new Set([source6+'/~sync/answers/competition-6/v1/reading/tf/2',source6+'/~sync/answers/competition-6/v1/grammar/bank/2',four+'wb8/3b/name',source5+'/~sync/answers/family-2b/v1/listening/first/1']);
+  for(const [id,value] of Object.entries(before))if(!changed.has(id))expect(after[id]).toEqual(value);
+  for(const id of changed)expect(after[id].revision).toBeGreaterThan(before[id].revision);
+  expect(after[own+'questions/1'].value).toBe('Where does your aunt work?');expect(after[own+'reading/correction/2'].value).toBe('Seven bakers are in the competition.');expect(after[own+'grammar/notes/1']).toBeUndefined();expect((await db.query('select user_id from public.lesson_progress')).rows).toEqual([{user_id:user}]);
  }finally{await context.setOffline(false);await second.close();}
 });

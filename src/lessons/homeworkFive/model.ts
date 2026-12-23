@@ -21,9 +21,8 @@ export function listeningSummary(root:LessonState){
 }
 
 export function homeworkFiveSummary(root:LessonState){
- const listening=listeningSummary(root);
- const done=listening.done+extensionFields.filter(id=>typeof readAnswer(root,id)==='string'&&String(readAnswer(root,id)).trim()).length;
- const total=listening.total+extensionFields.length;
+ const done=extensionFields.filter(id=>typeof readAnswer(root,id)==='string'&&String(readAnswer(root,id)).trim()).length;
+ const total=extensionFields.length;
  return {done,total,percent:Math.round(done/total*100)};
 }
 export function chatCompleted(read:(id:string)=>unknown){return emmaReplies.filter((_,i)=>typeof read(`chat/${i+1}`)==='string'&&String(read(`chat/${i+1}`)).trim()).length;}

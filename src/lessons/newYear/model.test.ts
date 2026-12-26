@@ -9,7 +9,7 @@ import {relatives,presents} from './data';
 import {presentAnswers} from './TeacherNotes';
 describe('New Year selections',()=>{
  it('registers the new lesson first without reusing an existing storage ID',()=>{
-  expect(lessons[0]).toBe(newYearLesson);expect(newYearLesson.id).toBe('lesson-6');expect(new Set(lessons.map(lesson=>lesson.id)).size).toBe(lessons.length);
+  expect(lessons[1]).toBe(newYearLesson);expect(newYearLesson.id).toBe('lesson-6');expect(new Set(lessons.map(lesson=>lesson.id)).size).toBe(lessons.length);
  });
  it('stores one independent scalar per relative and preserves unrelated answers',()=>{
   const old={...initial,answers:{oldLesson:'keep',oldHomework:'keep'}};

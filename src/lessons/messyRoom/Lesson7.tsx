@@ -1,0 +1,21 @@
+import {lazy,Suspense,useState} from 'react';
+import type {LessonProps} from '../types';
+import {dictionary} from '../../vocabulary/model';
+import {lesson7Terms} from '../../vocabulary/lesson7';
+import Randomizer from '../../components/randomizer/Randomizer';
+import type {Session} from '../../components/randomizer/model';
+import {blocks} from './data';
+import {LessonContext} from './Controls';
+import {key,patch,summary} from './model';
+import {Vocabulary,Prepositions,Reading,Possessive,Listening,Have,DoPronunciation,Differences} from './Activities';
+import MoveObjects from './MoveObjects';
+import Hotel from './Hotel';
+import ArtViewer,{cellCrop} from './ArtViewer';
+import artManifest from './randomizerArt.json';
+import {randomizerEntries} from './randomizerEntries';
+import '../family/family.css';
+import '../competition/competition.css';
+import './lesson7.css';
+const Teacher=lazy(()=>import('./Teacher'));
+const activities=[Vocabulary,Prepositions,MoveObjects,Reading,Possessive,Listening,Have,DoPronunciation,Differences,Hotel];
+export default function Lesson7({state,setState,canTeach=false}:LessonProps){const [requested,setRequested]=useState(false),teacher=canTeach&&requested,active=Math.min(10,Math.max(0,Number(state.answers[key('navigation')]??0))),Activity=activities[active-1],stats=summary(state),read=(id:string)=>state.answers[key(id)],write=(values:Record<string,unknown>)=>setState(previous=>patch(previous,values)),go=(id:number)=>{write({navigation:id});window.scrollTo({top:0});};const manifest=artManifest as Record<string,{sheet:number;cell:number}>,missing=randomizerEntries.filter(e=>!manifest[e.id]).map(e=>e.id);return <LessonContext.Provider value={{read,write,teacher}}><div className="f2-course l7-course comp-course"><aside className="f2-sidebar"><a href="#/">← Main Menu</a><p className="f2-eyebrow">A1–A2 · Detective English</p><h1>Lesson 7 <span>The Mystery of the Messy Room</span></h1><p>Speakout Third Edition A1 · Units 3A–3B</p><progress value={stats.percent} max={100} aria-label="Lesson 7 progress"/><p>{stats.detail}</p><label className="l7-mobile-nav">Выбрать блок<select aria-label="Lesson 7 block" value={active} onChange={e=>go(Number(e.target.value))}><option value={0}>Warm-up — The Mystery Randomizer</option>{blocks.map((title,i)=><option key={title} value={i+1}>{i+1}. {title}</option>)}</select></label><nav aria-label="Lesson 7 blocks"><button aria-current={active===0?'step':undefined} onClick={()=>go(0)}>Warm-up — The Mystery Randomizer</button>{blocks.map((title,i)=><button key={title} data-block={i+1} aria-current={active===i+1?'step':undefined} onClick={()=>go(i+1)}>{i+1}. {title}</button>)}</nav><a href="#/vocabulary/lesson-7">My Vocabulary → Lesson 7</a></aside><main className="f2-main l7-main"><header className="f2-heading"><h2>{active?`${active}. ${blocks[active-1]}`:'Warm-up — The Mystery Randomizer'}</h2>{canTeach&&<button className="teacher-toggle" aria-pressed={teacher} onClick={()=>setRequested(!requested)}>{teacher?'Exit teacher mode':'Teacher mode'}</button>}</header><div data-lesson7-block={active} key={active}>{active===0?<Randomizer entries={randomizerEntries} currentLesson="lesson-7" session={read('randomizer/session') as Session|undefined} onChange={s=>write({'randomizer/session':s})} teacher={teacher} missingArt={missing} renderArt={entry=>{const art=entry?manifest[entry.id]:null;return art?<ArtViewer src={`/art/lesson-7/randomizer-15.png`} label="Mystery picture" crop={cellCrop(art.cell,4,4)}/>:<ArtViewer src="/art/lesson-7/hotel-atlas.png" label="Closed mystery present" crop={cellCrop(15,4,4)}/>;}}/>:<Activity/>}</div>{teacher&&active>0&&<Suspense fallback={<p>Loading teacher notes…</p>}><Teacher block={active}/></Suspense>}<nav className="l7-bottom-nav">{active>0&&<button onClick={()=>go(active-1)}>← Previous block</button>}{active<10&&<button onClick={()=>go(active+1)}>Next block →</button>}</nav><details className="l7-glossary"><summary>Lesson 7 — Vocabulary</summary><div className="l7-table"><table><thead><tr><th>English</th><th>Перевод</th><th>Example</th></tr></thead><tbody>{lesson7Terms.map(([en,ru,ex])=><tr key={en}><th>{en}</th><td>{ru}</td><td>{ex}</td></tr>)}</tbody></table></div></details></main></div></LessonContext.Provider>;}

@@ -10,7 +10,7 @@ import { answerIds,challengeCorrect,familySummary,key,oralIds,validBlock } from 
 import { bags,blocks,characters,detectiveQuestions,missingPeople,possessiveChoices,stressWords } from './data';
 describe('Lesson 5 Family and Friends',()=>{
  it('adds the lesson first and keeps every prior lesson in its existing order',()=>{
-  expect(lessons.map(l=>l.id)).toEqual(['lesson-6','lesson-2b','lesson-4','lesson-3','lesson-2','lesson-1','lesson-0','trial']);
+  expect(lessons.map(l=>l.id)).toEqual(['lesson-7','lesson-6','lesson-2b','lesson-4','lesson-3','lesson-2','lesson-1','lesson-0','trial']);
   expect(familyLesson.title).toBe('Lesson 5 — Family and Friends');
   expect(blocks).toHaveLength(10);expect(blocks[2][0]).toBe('plurals');expect(blocks[3][0]).toBe('possessive');
   expect(validBlock('unknown')).toBe('warmup');expect(validBlock('listening')).toBe('missing');

@@ -15,9 +15,9 @@ describe('Lost bag investigation', () => {
     expect(reply(neighbours[1],'glasses')).toBe("I don't have glasses.");
     expect(reply(neighbours[3],'notebook')).toBe("I don't have a notebook.");
     expect(reply(neighbours[4],'job')).toBe("I'm an artist.");
-    expect(lessons[0].id).toBe('lesson-6');
-    expect(lessons[1].id).toBe('lesson-2b');
-    expect(lessons[2].id).toBe('lesson-4');
+    expect(lessons[0].id).toBe('lesson-7');
+    expect(lessons[1].id).toBe('lesson-6');
+    expect(lessons[2].id).toBe('lesson-2b');
   });
   it('derives persistent progress without judging the question or final answer', () => {
     const answers: Record<string,unknown> = {};

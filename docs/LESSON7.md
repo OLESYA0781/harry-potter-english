@@ -99,3 +99,7 @@ Final build, unit, browser and SQL-backed synchronization results are recorded i
 - `src/vocabulary/model.test.ts`
 - `src/vocabulary/model.ts`
 - `tests/cloud/sync.spec.ts`
+
+### Native touch follow-up
+
+A seventh browser scenario exercises native CDP two-finger pinch and one-finger pan at 390×844, then closes the viewer by touch. It exposed a suppressed synthetic click after a gesture; the close button now handles touch pointer release directly, consistent with the site's existing image viewer. The native pinch/pan/close regression passed.

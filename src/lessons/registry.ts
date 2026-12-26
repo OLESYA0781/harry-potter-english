@@ -1,3 +1,5 @@
+import Lesson7 from './messyRoom/Lesson7';
+import {summary as lesson7Summary} from './messyRoom/model';
 import NewYearLesson from './competition/CompetitionLesson';
 import {competitionSummary as newYearSummary} from './competition/model';
 import Lesson2B from './family/Lesson2B';
@@ -80,6 +82,7 @@ export const familyLesson: LessonDefinition = {
 export const newYearLesson: LessonDefinition = {
  id:'lesson-6',title:"Lesson 6 — The Great New Year's Competition",subtitle:'Новогодний конкурс',addedAt:'2026-12-13T00:00:00Z',description:'',initialState:structuredClone(initial),Component:NewYearLesson,summarize:newYearSummary,
 };
+export const messyRoomLesson:LessonDefinition={id:'lesson-7',title:'Lesson 7 — The Mystery of the Messy Room',subtitle:'Тайна беспорядка в комнате',addedAt:'2026-12-26T00:00:00Z',description:'',initialState:structuredClone(initial),Component:Lesson7,summarize:lesson7Summary};
 // Explicit display order shared by the main menu and lesson picker.
 // Keep Trial Lesson last; publication dates do not determine the teaching order.
-export const lessons: LessonDefinition[] = [newYearLesson, familyLesson, lostBagLesson, villageLesson, mysteryLesson, presentSimpleLesson, toBeLesson, trialLesson];
+export const lessons: LessonDefinition[] = [messyRoomLesson, newYearLesson, familyLesson, lostBagLesson, villageLesson, mysteryLesson, presentSimpleLesson, toBeLesson, trialLesson];

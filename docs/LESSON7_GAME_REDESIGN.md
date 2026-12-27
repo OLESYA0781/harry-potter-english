@@ -54,3 +54,7 @@ All captures are actual Playwright/Chromium renders, not design mockups. Desktop
 - All seven original audio tracks and unrelated Lesson 7 blocks remain covered by regression checks.
 
 Cloudflare Pages is the existing GitHub integration for `vika-english`. Deployment is confirmed through its GitHub check-run for the merged main commit. Direct HTTP access to `pages.dev` from this execution environment returns the environment proxy's 403, so post-deploy network verification uses Cloudflare's own check result; browser interaction checks use the built/local application.
+
+## Dialogue display update
+
+Block 10 now displays the current English line immediately on entry, on Previous/Next, when changing a guest/event/owner/participant, and when replaying a dialogue. The “Listen to your teacher.” placeholder is removed. Optional Hide/Show message remains available, without placeholder text. Dialogue wording, saved line indices, objects and other blocks are unchanged. The hotel browser workflow checks immediate lines, next/previous, optional hiding and the next guest's automatic line.

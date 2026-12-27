@@ -12,3 +12,7 @@
 .hall-judge{left:54%;top:51%;width:14%}.hall-presenter{left:85%;top:56%;width:15%}
 .hall-manager{left:10%}.hall-cat{left:90%}
 @media(pointer:coarse){.scene-item:before{content:'';position:absolute;inset:-9px}}
+
+.scene-item .game-character,.scene-drag-ghost .game-character{width:100%;margin:0;animation:none}.scene-item.scene-actor{filter:drop-shadow(0 4px 3px #533b2a25)}.scene-item.scene-actor .character-body{animation:none}.scene-item.scene-actor.item-held{filter:drop-shadow(0 0 6px #f4c754)}.scene-actor-help{font-size:17px!important;line-height:1.55}.scene-actor-help button{display:block;font-size:17px!important;margin-top:8px}.l7-course .scene-item.tray-item.scene-actor{flex-basis:70px;width:70px;max-height:100px}.scene-item.tray-item.scene-actor .game-character{width:60px;height:84px;aspect-ratio:600/840}.scene-item.tray-item.scene-actor img{width:100%;height:100%;max-height:none}
+
+.speaker-in-room .adventure-bubble:after{display:none}@media(max-width:640px){.adventure-speaker.speaker-in-room{display:flex;flex-direction:column;align-items:stretch}.speaker-in-room>.adventure-bubble{margin:4px 0}.scene-actor-help{font-size:16px!important}}

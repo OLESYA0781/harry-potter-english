@@ -1,0 +1,9 @@
+# Movable hotel characters
+
+All six hotel characters have independent room pieces using the existing transparent character artwork. Their initial location is the current speaker's inventory, so the learner can drag the figure into a room or tap it and tap a destination. Once placed, the figure remains there while the dialogue continues. Multiple people can occupy the same scene. Characters can be taken into the carry inventory and moved between rooms; an absent current speaker can also be explicitly recalled using “Take … with you”. The dialogue-side portrait is shown on the map only, preventing a duplicate figure in the room view.
+
+Each actor uses a stable `hotel-actor-*` item ID and the existing `hotel/item/<id>` answer field. Positions are written after release, never during pointer movement. Existing item IDs, positions, dialogue keys, authentication, offline queue and Supabase infrastructure are unchanged. Room/all-game teacher resets include characters and retain their existing confirmation prompts. People cannot be stored inside bags or drawers.
+
+The shared board renders actor art at its original 600:840 aspect ratio, with a scene width of 22%; coordinates scale with the scene. The same pointer, click-to-place, layering and fullscreen mechanisms handle both figures and objects. Rapid genuine touch selections are distinguished from duplicate compatibility clicks.
+
+Validation: production build; 157 unit tests in 35 files; six Chromium scenarios, including mouse and native phone character drags, no writes before release, independent multi-character placement, carrying between rooms, reload restoration, dialogue controls and existing drawer/gameplay regressions. Screenshots 15–16 show desktop and phone room placement. Live authenticated cross-device Supabase synchronization was not separately exercised; the existing per-answer saving path is reused.

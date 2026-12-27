@@ -1,3 +1,4 @@
+import type {Item} from './model';
 import sizes from './gameObjectSizes.json';
 import type {CSSProperties} from 'react';
 import {assetUrl} from '../../assetUrl';
@@ -11,3 +12,7 @@ export const objectImage=(art:number)=>assetUrl(`${gameArt}objects/${art}.png`);
 export function ObjectArt({art,className='',style}:{art:number;className?:string;style?:CSSProperties}){return <img className={`game-object-art ${className}`} src={objectImage(art)} alt="" draggable={false} style={style}/>;}
 export type Emotion='idle'|'wave'|'talk'|'surprised'|'joy'|'celebrate';
 export function GameCharacter({index,name,emotion='idle',small=false}:{index:number;name:string;emotion?:Emotion;small?:boolean}){const image=assetUrl(`${gameArt}characters/${index}.png`);return <div role="img" aria-label={name} data-emotion={emotion} className={`game-character character-${index} ${small?'character-small':''}`}><img className="character-body" src={image} alt="" draggable={false}/></div>;}
+
+export const sceneItemWidth=(item:Item)=>item.character!==undefined?22:itemWidth(item.art);
+export const sceneItemAspect=(item:Item)=>item.character!==undefined?600/840:objectAspect(item.art);
+export function ItemArt({item}:{item:Item}){return item.character!==undefined?<GameCharacter index={item.character} name={item.name}/>:<ObjectArt art={item.art}/>;}

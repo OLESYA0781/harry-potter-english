@@ -2,10 +2,12 @@ import {useRef} from 'react';
 import type {MouseEvent,PointerEvent} from 'react';
 
 // A touch fallback is needed after captured drags on mobile Chromium. Prevent
-// the subsequent browser click from activating the same control a second time.
+// the subsequent browser click, including when a rerender moves a different
+// control under the finger before that compatibility click arrives.
 export function useTouchActivation(){
  const pending=useRef<{button:HTMLButtonElement;until:number}|null>(null);
  return {
+  onPointerDownCapture(e:PointerEvent<HTMLDivElement>){if(e.pointerType!=='touch')pending.current=null;},
   onPointerUpCapture(e:PointerEvent<HTMLDivElement>){
    if(e.pointerType!=='touch'||(e.target as Element).closest('.scene-item'))return;
    const button=(e.target as Element).closest<HTMLButtonElement>('button');
@@ -15,7 +17,7 @@ export function useTouchActivation(){
   },
   onClickCapture(e:MouseEvent<HTMLDivElement>){
    const last=pending.current;
-   if(last&&e.nativeEvent.isTrusted&&e.detail>0&&performance.now()<last.until&&(e.target as Element).closest('button')===last.button){
+   if(last&&e.nativeEvent.isTrusted&&e.detail>0&&performance.now()<last.until){
     pending.current=null;e.preventDefault();e.stopPropagation();
    }
   }

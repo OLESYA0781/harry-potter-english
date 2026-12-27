@@ -89,5 +89,5 @@ export const foundDialogues=[
 ] as const;
 export const participants=[['Professor Elf',"Hello!\nI'm Professor Elf.\nI'm a baker.\nMy cake is a chocolate and cheese cake.\nIt's my favourite cake.",4,8],['Mr Penguin',"Hello!\nI'm Mr Penguin.\nI have a big blue cake.\nMy cake has a Christmas tree on it.",6,9],['Mrs Rabbit',"Hello!\nI'm Mrs Rabbit.\nMy cake is pink.\nIt has a guitar on it.",7,10]] as const;
 export const finalQuestions=['Who is the manager of the hotel?','Who is the presenter?','Who is the judge?',"Who is last year's winner?",'Who is a baker?',"Where is Grandma Rose's purse?","Where is Professor Elf's set of keys?","Where is Mr Rudolph's passport?","Where is Santa's wallet?",'Does Mr Snowman have any notebooks?','Does Grandma Rose have a coffee machine?',"What colour is Grandma Rose's purse?","Where is King Cat's watch?","Who is the winner of today's competition?",'What is your favourite cake?'];
-export const stageNames=['Reception','Hotel Rooms','Something Is Wrong!','Lost and Found',"The New Year’s Cake Competition",'Final Speaking Challenge'];
+export const stageNames=['Reception','Hotel Rooms','Something Is Wrong!','Lost and Found'];
 export const recommended=['Reception','Blue Room','Purple Room','Yellow Room','Green Room','Red Room'];

@@ -10,3 +10,5 @@ describe('illustrated scene geometry',()=>{
 });
 
 it('numbers guest rooms without changing their saved identifiers',()=>{expect(getScene('Blue Room').label).toBe('301');expect(getScene('Pink Room').label).toBe('306');expect(getScene('Blue Room').id).toBe('Blue Room');});
+
+it('has two distinct Lost and Found drawer containers on the actual drawer fronts',()=>{const scene=getScene('Lost and Found'),drawers=scene.furniture.filter(f=>f.opening);expect(drawers).toHaveLength(2);for(const f of drawers){const polygon=f.opening!;const p={x:polygon.reduce((n,p)=>n+p.x,0)/4,y:polygon.reduce((n,p)=>n+p.y,0)/4},id=`furniture:Lost and Found:${f.id}`;expect(positionAt(scene,p,[id]).container).toBe(id);expect(positionAt(scene,p,[]).container).toBeNull();}});
